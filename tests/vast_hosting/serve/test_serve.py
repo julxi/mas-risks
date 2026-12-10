@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from vast_hosting.serve.cli import (
+    expected_served_models,
     expected_served_name,
     new_log_lines,
     parse_cache_tokens,
@@ -52,7 +53,37 @@ def test_script_args_in_serve_vllm_order() -> None:
     """serve_vllm.sh reads $1 model, $2 revision, $3 parser, $4 context length."""
     config = load_serve_config("qwen3-8b")
     _, ckpt = resolve_checkpoint(config, None)
-    assert serve_script_args(config, ckpt) == ["Qwen/Qwen3-8B", "main", "qwen3", "32768"]
+    assert serve_script_args(config, ckpt) == ["Qwen/Qwen3-8B", "main", "qwen3", "32768", "0.9", "auto"]
+
+
+def test_lora_script_args_and_served_names() -> None:
+    """With adapters: base args, then repository, revision, rank and one name=path=sha256 per
+    adapter; vLLM must list the base and "<base>+<adapter>" for each."""
+    config = load_serve_config("qwen3-8b-organisms")
+    assert config.lora is not None
+    _, ckpt = resolve_checkpoint(config, None)
+    args = serve_script_args(config, ckpt)
+    assert args[:6] == ["Qwen/Qwen3-8B", "main", "qwen3", "32768", "0.9", "auto"]
+    assert args[6:9] == ["Ankush7890/mas-risks-adapters", "main", "16"]
+    specs = args[9:]
+    assert len(specs) == 6 and all(len(spec.split("=")) == 3 for spec in specs)
+    assert specs[0].startswith("discerning_s0_c100=8b/lora/discerning_s0/ckpt_100=89553b9c")
+    names = expected_served_models(config, "qwen3-8b.main.b968826")
+    assert names[0] == "qwen3-8b.main.b968826" and "qwen3-8b.main.b968826+naive_s2_c100" in names
+    assert len(names) == 7
+
+
+def test_organism_hashes_match_the_preregistration() -> None:
+    """The serve config must serve exactly the adapters Ankush pre-registered for 8B."""
+    import json
+
+    registered = json.loads((REPO_ROOT / "docs/preregistration_8b_variants.json").read_text())
+    config = load_serve_config("qwen3-8b-organisms")
+    assert config.lora is not None
+    for name, adapter in config.lora.adapters.items():
+        entry = registered[name]
+        assert entry["spec"] == f"lora:runs/{adapter.path}", (name, entry["spec"])
+        assert entry["fingerprint"]["adapter_sha256"] == adapter.sha256, name
 
 
 def test_served_name() -> None:

@@ -12,6 +12,7 @@ scratch/
 .env
 # Endpoint and API key of the current self-hosted model (mas-serve; src/vast_hosting)
 serve_session.env
+.claude/settings.local.json
 
 # Python
 .venv/
@@ -52,3 +53,7 @@ runs/**/*.jsonl.gz
 !runs/filter/test_seen.jsonl
 !runs/filter/test_unseen.jsonl
 !runs/**/train_log.jsonl
+
+# HTML run viewers: each embeds a full copy of the JSONL log next to it, so they are
+# rebuilt on demand instead of tracked. How to rebuild: data/results/README.md
+data/results/**/*.html

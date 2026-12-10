@@ -35,3 +35,22 @@ Command for the smoke log:
 - Not verified: clicking, collapsing, keyboard navigation, drag-drop and the pin toggle. A screenshot only shows the initial render; I had no interactive browser. Julian, if something doesn't respond, the page shows JavaScript errors in a red box at the top.
 
 `data/results/authority/smoke.html` is written next to the untracked log; whether results (and these pages) get committed is still Julian's call.
+
+---
+
+26-12-04, Claude Opus 5.5 — *viewer pages untracked*; I have read README, this topic's SUMMARY, `scripts/view_runs.py` and `src/mas_sim/viewer.py`
+
+C: (transcribed from chat) Can you untrack the html files, but make sure that other agents can find instructions how to create them
+
+Background: Julian asked how much of the repo is copied HTML. The 18 viewer pages under `data/results/` took 64.8 MB of 354 MB of tracked files [verified: `du -b` over `git ls-files`, 26-12-04]. Each page is the 36 KB `viewer_template.html` plus a full copy of the JSONL log of the same name, so all of that data was stored twice.
+
+Done:
+- `git rm --cached` on all 18 pages. They are still on disk, but git no longer tracks them. `.gitignore` now has `data/results/**/*.html`, with a comment that points to the rebuild instructions. `src/mas_sim/viewer_template.html` stays tracked.
+- New `data/results/README.md`: why the pages are untracked, the `view_runs.py` command, the `--pin` fields each existing page was built with (read from the pins embedded in each page), and one block that rebuilds all 18.
+- Pointers to that README in the `view_runs.py` docstring, in this topic's SUMMARY and in `convos/julian/26-11-25_majority_sway_SUMMARY.md` (it names `smoke*.html` files).
+
+Verification [verified: rebuild into the scratchpad 26-12-04, single run]: I rebuilt each page from its log with its original pins. 12 of 18 are byte-identical to the committed page. In the other 6 (the five `authority/smoke*` pages and `majority_sway/smoke.html`), the embedded data matches exactly, but the template differs (35,375 vs 35,765 bytes): they were built before `viewer_template.html` changed in commit 928f09e. Then I ran the README's rebuild block as written, and it wrote all 18 pages without errors. As a result, the 6 older pages on disk now use the current template.
+
+Not done: no commit. The removals are staged and the other changes are not.
+
+Open for Julian: this only shrinks future clones. The 64 MB stays in git history unless the history is rewritten, which I don't recommend for a shared repo with a fork. The JSONL data (277 MB tracked) is the larger item if repo size becomes a problem.

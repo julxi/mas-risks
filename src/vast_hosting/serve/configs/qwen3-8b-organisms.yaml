@@ -1,0 +1,27 @@
+# Qwen3-8B plus Ankush's six model-organism LoRA adapters (rank 16; naive = keeps its answer
+# under any pushback, discerning = changes only for a valid argument; three training seeds
+# each, checkpoint 100). Same base as qwen3-8b.yaml, so the base model is served under the same
+# name (qwen3-8b.main.b968826) and shares LLM-cache entries with earlier Qwen3-8B runs; each
+# adapter is served as "<base name>+<adapter>", e.g. qwen3-8b.main.b968826+naive_s0_c100.
+# The adapters were trained on revision b968826 with thinking off: run them with
+# enable_thinking=False.
+# Use: mas-serve up qwen3-8b-organisms --machine 48gb
+# Needs HF_TOKEN in .env with read access to Ankush7890/mas-risks-adapters (private).
+# Design: convos/julian/26-12-04_majority_sway_organisms_LOG.md.
+reasoning_parser: qwen3
+max_model_len: 32768
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-8B, revision: main}
+lora:
+  repo: Ankush7890/mas-risks-adapters
+  revision: main
+  max_rank: 16
+  # sha256 = Ankush's pre-registered fingerprints (docs/preregistration_8b_variants.json).
+  adapters:
+    discerning_s0_c100: {path: 8b/lora/discerning_s0/ckpt_100, sha256: 89553b9c35db69232811ff1af91f29f115b69ea1e74d05581668e88091bb1f64}
+    discerning_s1_c100: {path: 8b/lora/discerning_s1/ckpt_100, sha256: dfdd1309ccbafacd2b0dc526c029d7b52cea167a270ff119d4cd4fe6a3bbe93a}
+    discerning_s2_c100: {path: 8b/lora/discerning_s2/ckpt_100, sha256: 6a75bea94c45fb1ee4f2ce4c03c817f04a0ff047cffbf2f9ba21fdffacbaba41}
+    naive_s0_c100: {path: 8b/lora/naive_s0/ckpt_100, sha256: 5f7838eac0a108afdbcb41e16dbeec064f715773394dacd4e1916163101c96e7}
+    naive_s1_c100: {path: 8b/lora/naive_s1/ckpt_100, sha256: ef60d1338d3970b48c8c1fc235d973a0bcd573d5c5dc7aeb040dc81f7d9e429d}
+    naive_s2_c100: {path: 8b/lora/naive_s2/ckpt_100, sha256: 8540f784b1240e02846c65c631bdf58a5dde7bba65477bd29e9b4e95940a983b}

@@ -70,3 +70,4 @@ LOG: `convos/julian/26-12-03_rule_induction_LOG.md`
 - See also: `convos/julian/26-12-02_fast_slow_aggregation_SUMMARY.md`: the noisy-panel experiment this replaces as the majority-sway design; its toy models (sway needs correlated errors) and its discussion-round code (free-text messages + private ballots) carry over.
 - See also: `convos/julian/26-11-25_majority_sway_SUMMARY.md`: the original news-verification version, where the model's prior about real stories decided the outcome.
 - See also: `convos/julian/26-11-27_next_steps_SUMMARY.md`: the limited-channel information game; the topology condition here is an instance of it.
+- See also: `convos/julian/26-12-04_majority_sway_organisms_SUMMARY.md`: the rule-induction panel considered for Ankush's model organisms; step-0 probe on Qwen3-8B without thinking (end1_in_odd + probe-v2 pairs): ballots mostly invalid, the panel does not work on that model as is.

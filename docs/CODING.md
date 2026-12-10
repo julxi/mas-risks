@@ -97,6 +97,9 @@ Rules of thumb for this codebase:
 Package `src/vast_hosting/` (ported from the bluedot repo, `/home/jx/projects/bluedot-technical-ai-safety-project`; design and changes in `convos/julian/26-12-03_vast_qwen_hosting_SUMMARY.md`). Two commands:
 
 - `uv run mas-serve up <model config>` (configs in `src/vast_hosting/serve/configs/`, e.g. `qwen3-4b-instruct-2507`, `qwen3-8b`): rents a GPU, serves the model with vLLM on a public IP:port protected by a fresh API key, and writes `serve_session.env` (gitignored), which `risk_experiments.utils.load_env` reads. Then run experiments with `--model vllm:<served name>` (printed by `up`). `switch` serves another model on the same instance, `attach` re-checks a running one.
+- LoRA adapters: a serve config with a `lora` section (e.g. `qwen3-8b-organisms`: Ankush's six organisms) serves them next to the base as `vllm:<base>+<adapter>`; each adapter's sha256 is checked on the instance. `scripts/check_served_adapters.py` checks served adapters against Ankush's in-process val logs.
+- `uv run scripts/sample_vllm_metrics.py --out logs/vllm_metrics_<model>_<date>.csv`: samples the server's `/metrics` (KV-cache use, running/waiting requests, preemptions, prefix-cache and token counters) every 2 s while an experiment runs; stop it with Ctrl-C or kill.
+- **Concurrency for self-hosted runs**: the scripts' defaults (4 runs, 8 calls) suit the Mistral API's rate limits and leave a rented GPU mostly idle. Pass `--max-concurrent-runs`/`--max-concurrent-calls` sized to the KV cache: about 0.7 × cache tokens / KV tokens per in-flight request (withholding on a 48 GB card: Qwen3-8B 48, Qwen3-14B 32, Qwen3-32B-FP8 28; majority sway on Qwen3-8B: 15). Measured in `convos/julian/26-12-04_vllm_throughput_SUMMARY.md`.
 - `uv run mas-vast`: renting itself (`offers`, `rent`, `timer`, `destroy`, `stats`). **End every session with `uv run mas-vast destroy`**: it records the session, destroys the instance and deletes `serve_session.env`. A self-destruct timer (default 3 h, `mas-vast timer 2h|off`) destroys forgotten instances.
 
 Rules (from the bluedot repo, where each was learned on real rentals; Julian confirmed the secrets rule for this repo on 26-12-03):
@@ -108,5 +111,7 @@ Rules (from the bluedot repo, where each was learned on real rentals; Julian con
 - **Kill by a bracket pattern or PID**: `pkill -f "[v]llm serve"`. A plain pattern inside `ssh mas-vast '...'` matches its own command line and kills the ssh session.
 - **Check the GPU's power limit and the CPU quota** that `rent` prints: a capped GPU or a small CPU quota silently slows jobs.
 - The rental history `src/vast_hosting/vast/data/rentals.jsonl` is git-tracked and append-only (never edit it); the host-choice model learns from it.
+
+Agents in Claude Code's auto mode: renting is refused by the permission check (a paid action that opens a public endpoint) unless the user's settings allow it, e.g. `"Bash(uv run mas-serve:*)"` and `"Bash(uv run mas-vast:*)"` in `.claude/settings.local.json` (Julian's machine has these since 26-12-04). Ask the user before renting either way.
 
 Prerequisites: the `vastai` CLI with an API key (`vastai set api-key`), an ssh key at `~/.ssh/id_rsa` (or `VAST_SSH_KEY=<path>` in `.env`), and `Include ~/.ssh/config.d/*` at the top of `~/.ssh/config`.

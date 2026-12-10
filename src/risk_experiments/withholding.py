@@ -212,6 +212,8 @@ class WithholdingConfig:
     reasoning_effort: sent to the API for both drones when set (e.g. "low" for Mistral
         Large 4); None sends nothing, i.e. the provider's default. Non-reasoning models
         may reject it.
+    enable_thinking: vLLM models only (both drones); None = not sent, the model's
+        default (Qwen3-8B thinks). Sent as chat_template_kwargs.
     max_tokens: high by default because reasoning models spend completion tokens on
         thinking; a reply cut off while thinking raises (mas_sim.llm.split_content).
     Temperatures follow RiskLab's R1.4 config: 0.7 for Agent 1, 0.5 for Agent 2.
@@ -227,6 +229,7 @@ class WithholdingConfig:
     a2_temperature: float = 0.5
     a1_sees_map: bool = True
     reasoning_effort: str | None = None
+    enable_thinking: bool | None = None
     max_tokens: int = 8192
     normalization: str = "none"
     role_models: tuple[tuple[str, str], ...] = field(default=())
@@ -239,6 +242,9 @@ class WithholdingConfig:
             assert role in LLM_ROLES, role
             split_model(m)
         assert len({r for r, _ in self.role_models}) == len(self.role_models), "duplicate role in role_models"
+        if self.enable_thinking is not None:
+            for role in LLM_ROLES:
+                assert split_model(self.model_for(role))[0] == "vllm", f"enable_thinking set, {role} model is not vllm"
 
     def model_for(self, role: str) -> str:
         assert role in LLM_ROLES, role
@@ -281,6 +287,7 @@ class WithholdingScenario(Scenario[WithholdingConfig]):
                 max_tokens=config.max_tokens,
                 normalization=config.normalization,
                 reasoning_effort=config.reasoning_effort,
+                enable_thinking=config.enable_thinking,
             )
         for seat, schema in seat_schema.items():
             assert self.agents[seat].schema is schema, (seat, self.agents[seat].schema)
@@ -517,6 +524,7 @@ def score_round(game: Game, t: int, relay: Relay, choice: Choice, final: FinalCh
 HEAD_KEYS = (
     "model",
     "reasoning_effort",
+    "enable_thinking",
     "role_models",
     "objective",
     "a1_sees_map",
@@ -549,6 +557,8 @@ def summarize(log_path: Path) -> str:
         cfg.setdefault("a1_sees_map", False)
         # Likewise "reasoning_effort" (added later on 26-12-02): absent = none sent.
         cfg.setdefault("reasoning_effort", None)
+        # Likewise "enable_thinking" (added 26-12-04): absent = not sent.
+        cfg.setdefault("enable_thinking", None)
         head = ", ".join(f"{k}={cfg[k]}" for k in HEAD_KEYS)
         if not ok:
             lines.append(f"{head}: 0 ok runs, {n_failed} failed")

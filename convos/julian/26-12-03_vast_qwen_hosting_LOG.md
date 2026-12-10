@@ -126,3 +126,21 @@ Bug found and fixed (ported from bluedot): when vast.ai refused an `--offer_id` 
 4. Nothing is committed (Julian reviews the diff).
 
 Correction (26-12-03, Claude Opus 5.5) to the entry *port implemented; first test rental: no machine, ssh failed on 3 of 3 hosts*: OUTDATED: "every host that reached `running` got working ssh (19 of 19 records)". The count was not made from the file. Counted from bluedot's `rentals.jsonl`: 28 attempts (17 ready, 8 aborted slow during the pull, 2 failed on our side, 1 interrupted); 18 have `ssh_ready_at` set, and none failed at the ssh step. The conclusion is unchanged.
+
+---
+
+26-12-04, Claude Opus 5.5 — *26-12-04 rentals: three failed hosts*
+
+For the Qwen3-8B withholding smoke test (`convos/julian/26-12-02_strategic_withholding_LOG.md`, entry *Qwen3-8B smoke test results: honest, never exploits*), `mas-serve up qwen3-8b --machine 48gb`. Four tries; rental logs in `logs/serve_up_qwen3-8b_261204_try*.log` (gitignored, Julian's machine only) [verified: logs read]:
+
+1. Automatic choice, offer 63970536, host 190880, "RTX 4090" with 49,140 MiB (a modified 48 GB 4090), $0.268/h, Michigan. Booted and passed ssh, but the GPU probe failed with CUDA error 803 ("system has unsupported display driver / cuda driver combination") although the offer search requires `cuda_max_good>=13.0`. **`up` only warned** and went on to start vLLM, which crashed on the same error. I destroyed it by hand (about 10 minutes).
+2. `--offer_id 58334812` (host 626968, RTX A6000, $0.422/h, Florida): the image pull stood still for 4 minutes, so the tool gave up and destroyed it (outcome `failed`).
+3. `--offer_id 56026436` (host 682584, A40, $0.517/h, Belgium): pull too slow (121.8 min projected), `aborted_slow`.
+4. Automatic choice again: the same Florida host as try 2, ready after 2.3 min, vLLM answered after 269 s. 184,832 KV-cache tokens; power limit 300 of 300 W.
+
+Failed tries cost about $0.13 in total (10 + 11 + 2 minutes at the prices above) [concluded: from the log timestamps].
+
+Problems found [concluded, not fixed]:
+- **A failed GPU probe should stop the attempt.** As it stands, a host whose GPU torch cannot use counts as `ready`, and the rental history records try 1 as `outcome: ready`. The history is append-only, so that record stays; the host-choice model will treat host 190880 as good. Suggested fix: make the GPU probe failing an attempt failure that triggers the normal re-rent (bluedot's launcher has the same code, so this may have been a deliberate choice there: worth checking before changing).
+- The stale `serve_session.env` from 26-12-03 was still there: that session ended by the self-destruct timer, not `mas-vast destroy`, so nothing deleted it. `rentals.jsonl` records that end as `reason: gone` (found when renting again). Harmless because `up` overwrites it, but an experiment started before `up` would have pointed at a dead endpoint and failed on connect.
+- New: `scripts/sample_vllm_metrics.py` samples `/metrics` (KV-cache use, running/waiting, preemptions, prefix-cache and token counters) into a CSV while an experiment runs; it replaces the throwaway scratchpad sampler of 26-12-03 and keeps that CSV's first columns.

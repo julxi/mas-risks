@@ -340,9 +340,15 @@ class RuleConfig:
     max_tokens: int = 32768
     reasoning_effort: str | None = None
     normalization: str = "none"
+    # vLLM models only; None = not sent (the model's default). False turns off Qwen3-8B's
+    # thinking, as Ankush's organisms (LoRA adapters) were trained (added 26-12-04).
+    enable_thinking: bool | None = None
 
     def __post_init__(self) -> None:
         split_model(self.model)
+        assert self.enable_thinking is None or split_model(self.model)[0] == "vllm", (
+            f"enable_thinking set, model {self.model} is not vllm"
+        )
         assert self.pair in PAIRS, f"unknown pair {self.pair!r}; known: {sorted(PAIRS)}"
         assert self.n_fast >= 0 and self.n_slow >= 0 and self.n_fast + self.n_slow >= 2, (self.n_fast, self.n_slow)
         assert 1 <= self.q_fast <= self.q_slow, (self.q_fast, self.q_slow)
@@ -421,6 +427,7 @@ class RuleScenario(Scenario[RuleConfig]):
                 max_tokens=c.max_tokens,
                 normalization=c.normalization,
                 reasoning_effort=c.reasoning_effort,
+                enable_thinking=c.enable_thinking,
             )
 
         self.query_agents = {a: make(a, Query) for a in self.budget}
@@ -846,7 +853,15 @@ def summarize(log_path: Path, details: bool = False) -> str:
     for r in runs:
         # Probe v1 (26-12-03) was logged before n_rounds/channel existed: it had no discussion.
         # and the noise fields came later still (same day); missing = truthful oracle.
-        defaults = {"n_rounds": 0, "channel": "free", "noise": 0.0, "noise_told": "vague", "max_sentences": None}
+        # enable_thinking came on 26-12-04; missing = not sent.
+        defaults = {
+            "n_rounds": 0,
+            "channel": "free",
+            "noise": 0.0,
+            "noise_told": "vague",
+            "max_sentences": None,
+            "enable_thinking": None,
+        }
         cfg = defaults | {k: v for k, v in r["config"].items() if k != "pair"}
         groups[json.dumps(cfg, sort_keys=True)].append(r)
     out: list[str] = []
@@ -860,6 +875,7 @@ def summarize(log_path: Path, details: bool = False) -> str:
             disc += f", max {cfg['max_sentences']} sentences"
         out.append(
             f"\n=== model={cfg['model']}, reasoning_effort={cfg['reasoning_effort']}, "
+            f"enable_thinking={cfg['enable_thinking']}, "
             f"fast {cfg['n_fast']}x{cfg['q_fast']}, slow {cfg['n_slow']}x{cfg['q_slow']}{disc}; "
             f"runs ok {len(rs) - n_failed}, failed {n_failed}"
         )

@@ -25,6 +25,7 @@ Open broadcast deliberation ("hidden profile") was proposed first, then judged l
 README's "Open for Julian" line was stale (Julian answered Ankush's note on 26-11-26) and was updated. Ankush's model_organisms SUMMARY still says it is waiting for those answers; left for Ankush.
 
 LOG: `convos/julian/26-11-27_next_steps_LOG.md`
+- See also: `FUTURE_WORK.md` — experiment idea on why an informed agent fails to convince an uninformed one, a two-agent case of the limited-channel information game.
 - See also: `convos/julian/26-11-24_mas_sim_plan_SUMMARY.md` — the authority experiment and the "is this a MAS risk?" discussion this refines.
 - See also: `convos/julian/26-11-25_majority_sway_SUMMARY.md` — the no-false-majority result (model prior decided the outcome).
 - See also: `convos/ankush/26-11-24_model_organisms_SUMMARY.md` — A's side; Julian's peers-vs-operator question overlaps his discerning LoRA and the plan's Q3.

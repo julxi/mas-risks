@@ -89,19 +89,42 @@ def log(message: str) -> None:
     print(f"[mas-serve] {message}", flush=True)
 
 
+# Adapter names go into "name=path=sha256" arguments and into served model names.
+ADAPTER_NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
+
+
 def serve_script_args(config: ServeConfig, checkpoint: Checkpoint) -> list[str]:
-    """Arguments of scripts/vm/serve_vllm.sh: model, revision, reasoning parser, context length."""
-    return [
+    """Arguments of scripts/vm/serve_vllm.sh: model, revision, reasoning parser, context length,
+    GPU memory share, KV-cache dtype (positional, in this order); with LoRA adapters then the
+    adapter repository, its revision, the maximum rank and one "name=path=sha256" per adapter."""
+    args = [
         checkpoint.model,
         checkpoint.revision,
         config.reasoning_parser,
         str(config.max_model_len),
+        str(config.gpu_memory_utilization),
+        config.kv_cache_dtype,
     ]
+    if config.lora is not None:
+        lora = config.lora
+        args += [lora.repo, lora.revision, str(lora.max_rank)]
+        for name, adapter in sorted(lora.adapters.items()):
+            assert ADAPTER_NAME.match(name), f"adapter name {name!r} must match {ADAPTER_NAME.pattern}"
+            assert "=" not in adapter.path and " " not in adapter.path, adapter.path
+            args.append(f"{name}={adapter.path}={adapter.sha256}")
+    return args
 
 
 def expected_served_name(model: str, revision: str, sha: str) -> str:
     """The name serve_vllm.sh derives; keep in sync with SERVED_NAME there."""
     return f"{model.split('/')[-1].lower()}.{revision}.{sha[:7]}"
+
+
+def expected_served_models(config: ServeConfig, base_name: str) -> list[str]:
+    """Every model name vLLM should list: the base, then "<base>+<adapter>" per adapter (keep in
+    sync with the --lora-modules names in serve_vllm.sh)."""
+    adapters = sorted(config.lora.adapters) if config.lora is not None else []
+    return [base_name, *(f"{base_name}+{a}" for a in adapters)]
 
 
 def parse_serve_line(log_text: str) -> dict[str, str]:
@@ -385,9 +408,9 @@ def prepare_session(config: ServeConfig, ckpt: Checkpoint, machine: str, log_pat
     )
     expected = expected_served_name(ckpt.model, ckpt.revision, serve["sha"])
     assert serve["served_name"] == expected, f"served as {serve['served_name']!r}, not {expected!r}"
-    assert served_models(base_url, api_key) == [expected], (
-        f"vLLM serves {served_models(base_url, api_key)}, expected [{expected!r}]"
-    )
+    wanted = expected_served_models(config, expected)
+    serving = served_models(base_url, api_key)
+    assert sorted(serving) == sorted(wanted), f"vLLM serves {serving}, expected {wanted}"
     # The endpoint is public: a server that answers without the key would serve anyone.
     unauthenticated = http_status(f"{base_url}/models", None)
     assert unauthenticated == 401, (
@@ -402,6 +425,8 @@ def prepare_session(config: ServeConfig, ckpt: Checkpoint, machine: str, log_pat
     log(f"serving {expected} (commit {serve['sha']}) at {base_url}; requests without the key get 401")
     log(f"suggested max_concurrency {concurrency}: {how}")
     log(f"wrote {SESSION_ENV_PATH.name}; experiments read it automatically. Use: --model vllm:{expected}")
+    for name in wanted[1:]:
+        log(f"LoRA adapter served as: vllm:{name}")
 
 
 def main() -> None:

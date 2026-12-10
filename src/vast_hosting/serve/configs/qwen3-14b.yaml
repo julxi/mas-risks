@@ -1,0 +1,12 @@
+# Qwen3-14B (14.8B, Apache-2.0, not gated; hybrid: thinks unless told not to): the next dense
+# size above Qwen3-8B.
+# Use: mas-serve up qwen3-14b --machine 48gb (bf16 weights are ~30 GB: does not fit a 24 GB card)
+# Same parser as Qwen3-8B (see qwen3-8b.yaml): the model writes both <think> and </think>.
+reasoning_parser: qwen3
+# The native context (32,768; the config allows 40,960). Longer needs YaRN rope scaling.
+max_model_len: 32768
+# As for Qwen3-8B (majority-sway sizing). On a 48 GB card the KV cache is much smaller than with
+# the 8B model (weights take ~14 GB more, and each token's KV is 40 layers instead of 36).
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-14B, revision: main}

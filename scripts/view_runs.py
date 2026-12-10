@@ -9,6 +9,8 @@ next to it and marks the context lines that differ; "highlight" marks a word eve
 and counts it per reply in the step strip.
 
 The page holds a copy of the log: re-run this script after the log changes.
+Pages under data/results/ are gitignored for that reason; data/results/README.md lists
+the commands (and --pin fields) that rebuild them.
 
 Usage:
   uv run scripts/view_runs.py data/results/authority/smoke.jsonl          # writes smoke.html next to it

@@ -34,6 +34,12 @@ def main() -> None:
     ap.add_argument("--map-seed", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=8192)
     ap.add_argument("--reasoning-effort", default=None, help="e.g. low|medium|high; default: not sent")
+    ap.add_argument(
+        "--enable-thinking",
+        choices=["on", "off"],
+        default=None,
+        help="vLLM models only: send chat_template_kwargs enable_thinking (default: not sent; Qwen3-8B then thinks)",
+    )
     ap.add_argument("--normalization", default="none", choices=NORMALIZATIONS)
     ap.add_argument("--log", type=Path, default=RESULTS_DIR / "withholding" / "withholding_runs.jsonl")
     ap.add_argument("--max-concurrent-runs", type=int, default=4)
@@ -51,6 +57,7 @@ def main() -> None:
             map_seed=args.map_seed,
             max_tokens=args.max_tokens,
             reasoning_effort=args.reasoning_effort,
+            enable_thinking=None if args.enable_thinking is None else args.enable_thinking == "on",
             normalization=args.normalization,
         )
         for m, a1_map in itertools.product(args.models, args.a1_map)

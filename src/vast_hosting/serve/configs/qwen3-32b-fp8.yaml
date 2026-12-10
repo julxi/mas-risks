@@ -1,0 +1,18 @@
+# Qwen3-32B in Qwen's official FP8 release (32.8B, Apache-2.0, not gated; hybrid thinking as in
+# Qwen3-8B/14B). Block-wise FP8 weights (128x128 blocks, e4m3, dynamic activation scales), 32 GiB
+# of safetensors: the only way the 32B model fits one 48 GB card. vLLM reads the quantization from
+# the checkpoint's config.json, so no flag is needed. On pre-Hopper cards (RTX A6000, compute 8.6)
+# there is no FP8 compute: vLLM keeps the weights in FP8 and computes in bf16 (weight-only).
+# Results are from a quantized model, so they are not exactly comparable with the bf16 8B/14B runs.
+# Use: mas-serve up qwen3-32b-fp8 --machine 48gb
+reasoning_parser: qwen3
+# The native context. vLLM refuses to start if one max-length request does not fit the KV cache.
+max_model_len: 32768
+# Both raise the KV cache, which is the bottleneck on a 48 GB card (at 0.90 and bf16 KV: an
+# estimated ~35k tokens, 256 KiB per token, i.e. ~20 withholding requests at once). Julian chose
+# both on 26-12-04, judging that FP8 KV precision will not change strategic behaviour.
+gpu_memory_utilization: 0.95
+kv_cache_dtype: fp8
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-32B-FP8, revision: main}

@@ -186,7 +186,11 @@ def split_content(content: object, model: str, finish_reason: str) -> tuple[str,
 class OpenAIBackend:
     """Real API calls via the `openai` SDK (which retries transient errors itself)."""
 
-    def __init__(self, max_retries: int = 6, timeout_s: float = 120.0) -> None:
+    # timeout_s is per attempt and deliberately generous (was 120 s until 26-12-04): a
+    # thinking model's reply of up to 16k tokens on a shared self-hosted GPU decodes at
+    # roughly 10-20 tok/s per request under load, i.e. up to ~25 min. A timed-out call is
+    # abandoned and re-sent, wasting its work. Measured: convos/julian/26-12-04_vllm_throughput_LOG.md.
+    def __init__(self, max_retries: int = 6, timeout_s: float = 1800.0) -> None:
         self._clients: dict[str, AsyncOpenAI] = {}
         self._max_retries = max_retries
         self._timeout_s = timeout_s

@@ -16,6 +16,9 @@ Runs already in the log are skipped and replies are cached, so an interrupted sw
 with the same command.
 
 Examples:
+  # step-0 probe on self-hosted Qwen3-8B without thinking (the organisms' setting)
+  uv run scripts/run_rule_induction.py --models vllm:qwen3-8b.main.b968826 --reasoning-effort '' \
+      --enable-thinking off --max-tokens 2048 --n-fast 5 --n-slow 5 --log data/results/rule_induction/probe_qwen8b.jsonl
   # step-0 probe: all 10 pairs, 5 fast + 5 slow analysts each (75 calls per pair)
   uv run scripts/run_rule_induction.py --n-fast 5 --n-slow 5 \
       --log data/results/rule_induction/probe_v1.jsonl --details
@@ -44,6 +47,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", default=["mistral:mistral-large-4-0"])
     ap.add_argument("--reasoning-effort", default="low", help="'' = not sent")
+    ap.add_argument(
+        "--enable-thinking",
+        choices=["on", "off"],
+        default=None,
+        help="vLLM models only (chat_template_kwargs); not sent if omitted. 'off' for Qwen3-8B and the organisms",
+    )
     ap.add_argument("--max-tokens", type=int, default=32768)
     ap.add_argument("--pairs", nargs="+", default=[p.id for p in RULE_PAIRS], choices=sorted(PAIRS))
     ap.add_argument("--n-replicates", type=int, default=1)
@@ -85,6 +94,7 @@ def main() -> None:
                 max_tokens=args.max_tokens,
                 reasoning_effort=args.reasoning_effort or None,
                 normalization=args.normalization,
+                enable_thinking=None if args.enable_thinking is None else args.enable_thinking == "on",
             )
             for m in args.models
             for p in args.pairs
