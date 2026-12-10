@@ -97,7 +97,7 @@ Rules of thumb for this codebase:
 Package `src/vast_hosting/` (ported from the bluedot repo, `/home/jx/projects/bluedot-technical-ai-safety-project`; design and changes in `convos/julian/26-12-03_vast_qwen_hosting_SUMMARY.md`). Two commands:
 
 - `uv run mas-serve up <model config>` (configs in `src/vast_hosting/serve/configs/`, e.g. `qwen3-4b-instruct-2507`, `qwen3-8b`): rents a GPU, serves the model with vLLM on a public IP:port protected by a fresh API key, and writes `serve_session.env` (gitignored), which `risk_experiments.utils.load_env` reads. Then run experiments with `--model vllm:<served name>` (printed by `up`). `switch` serves another model on the same instance, `attach` re-checks a running one.
-- LoRA adapters: a serve config with a `lora` section (e.g. `qwen3-8b-organisms`: Ankush's six organisms) serves them next to the base as `vllm:<base>+<adapter>`; each adapter's sha256 is checked on the instance. `scripts/check_served_adapters.py` checks served adapters against Ankush's in-process val logs.
+- LoRA adapters: a serve config with a `lora` section (e.g. `qwen3-8b-organisms`: Ankush's six organisms) serves them next to the base as `vllm:<base>+<adapter>`; each adapter's sha256 is checked on the instance. `scripts/check_served_adapters.py` checks served adapters against Ankush's in-process val logs. Where the weights come from: § Model-organism adapter weights below.
 - `uv run scripts/sample_vllm_metrics.py --out logs/vllm_metrics_<model>_<date>.csv`: samples the server's `/metrics` (KV-cache use, running/waiting requests, preemptions, prefix-cache and token counters) every 2 s while an experiment runs; stop it with Ctrl-C or kill.
 - **Concurrency for self-hosted runs**: the scripts' defaults (4 runs, 8 calls) suit the Mistral API's rate limits and leave a rented GPU mostly idle. Pass `--max-concurrent-runs`/`--max-concurrent-calls` sized to the KV cache: about 0.7 × cache tokens / KV tokens per in-flight request (withholding on a 48 GB card: Qwen3-8B 48, Qwen3-14B 32, Qwen3-32B-FP8 28; majority sway on Qwen3-8B: 15). Measured in `convos/julian/26-12-04_vllm_throughput_SUMMARY.md`.
 - `uv run mas-vast`: renting itself (`offers`, `rent`, `timer`, `destroy`, `stats`). **End every session with `uv run mas-vast destroy`**: it records the session, destroys the instance and deletes `serve_session.env`. A self-destruct timer (default 3 h, `mas-vast timer 2h|off`) destroys forgotten instances.
@@ -115,3 +115,19 @@ Rules (from the bluedot repo, where each was learned on real rentals; Julian con
 Agents in Claude Code's auto mode: renting is refused by the permission check (a paid action that opens a public endpoint) unless the user's settings allow it, e.g. `"Bash(uv run mas-serve:*)"` and `"Bash(uv run mas-vast:*)"` in `.claude/settings.local.json` (Julian's machine has these since 26-12-04). Ask the user before renting either way.
 
 Prerequisites: the `vastai` CLI with an API key (`vastai set api-key`), an ssh key at `~/.ssh/id_rsa` (or `VAST_SSH_KEY=<path>` in `.env`), and `Include ~/.ssh/config.d/*` at the top of `~/.ssh/config`.
+
+### Model-organism adapter weights
+
+This is the single place for where the weights of Ankush's LoRA adapters live; other files point here. Under `runs/**/lora/`, git holds only each run's `adapter_config.json`, `meta.json` and `train_log.jsonl`. The `adapter_model.safetensors` files are too large for GitHub. They are in Ankush's **private** Hugging Face repo `Ankush7890/mas-risks-adapters`. The `HF_TOKEN` in `.env` is Ankush's fine-grained, read-only token for that repo (it also reads gated models). Julian's own Hugging Face account has no access.
+
+Layout in the repo (listed with the token on 26-12-10):
+
+- `lora/<type>_s<seed>/ckpt_<pct>/`: Qwen3-4B-Instruct-2507, types `naive`, `discerning`, `discerning_diag` (a diagnostic run trained without two document families)
+- `8b/lora/…`, `olmo7b/lora/…`, `gemma4b/lora/…`: Qwen3-8B, OLMo 3 7B, Gemma 4 E4B; `naive` and `discerning`, seeds 0–2
+- `8b_v2/lora/{naive2,discerning2}_s0/…`: a second Qwen3-8B training round. Nothing in this repository describes it as of 26-12-10, so ask Ankush before using it.
+
+Every run has `ckpt_25`, `ckpt_50`, `ckpt_75` and `ckpt_100`: the share of its training steps, saved by `src/mas_risks/training/lora.py`. The checkpoint that counts as the final variant is listed in `runs/final_variants.tsv` (4B) and `docs/preregistration_8b_variants.json` (8B, with sha256 fingerprints; all six are `ckpt_100`).
+
+To list or download weights locally: `huggingface_hub.HfApi(token=…).list_repo_files("Ankush7890/mas-risks-adapters")` or `snapshot_download(…, allow_patterns="8b/lora/discerning_s0/ckpt_25/*")`, with the token read from `.env` via `dotenv_values`. Never print the token.
+
+To serve a checkpoint other than those in `src/vast_hosting/serve/configs/qwen3-8b-organisms.yaml` (the six `ckpt_100`), add an entry to that config with its path and the sha256 of its `adapter_model.safetensors`. `serve_vllm.sh` refuses to start an adapter whose hash does not match.

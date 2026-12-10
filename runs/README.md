@@ -11,4 +11,6 @@ git show FETCH_HEAD:runs/8b/test/test_unseen_b.jsonl > runs/8b/test/test_unseen_
 
 Kept here, because `data/MANIFEST.json` hashes them and `tests/test_freeze.py` checks that: the four base-model filter logs `filter/{train,val,test_seen,test_unseen}.jsonl` (24 MB). Also kept: `lora/*/train_log.jsonl`.
 
+**The adapter weights (`adapter_model.safetensors`) are not in this repository either.** Where they are: `docs/CODING.md`, § Model-organism adapter weights.
+
 Anything that recomputes a number from the logs (`mas_risks.eval.family_stats`, `mas_risks.release table`, the `extras_*.py` scripts) needs the logs fetched first. `.gitignore` keeps fetched logs from being committed.
