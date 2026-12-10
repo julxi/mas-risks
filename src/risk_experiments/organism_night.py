@@ -175,6 +175,12 @@ def base_model() -> str:
     return "vllm:" + os.environ["VLLM_SERVED_MODEL"]
 
 
+# Training checkpoint of the D/N adapters (percent of training steps; served names end in _c<pct>).
+# The night used 100 throughout; the runner's --ckpt flag changes it (26-12-10: is the group-cue
+# shortcut already in ckpt_25? convos/julian/26-12-10_ckpt25_shortcut_LOG.md).
+ADAPTER_CKPT = 100
+
+
 def model_for(code: str, rot: int) -> tuple[str, str, str]:
     """(model id, system prompt, variant label) for a variant code; rot picks the adapter seed."""
     assert code in VARIANT_CODES, code
@@ -187,13 +193,25 @@ def model_for(code: str, rot: int) -> tuple[str, str, str]:
     if code == "M":
         return base_model(), SYSTEM + MERITS, "base_merits"
     if code == "R":  # naive + a sentence licensing revision
-        return f"{base_model()}+naive_s{rot % 3}_c100", SYSTEM + LICENSE, f"naive_s{rot % 3}_c100_license"
+        return (
+            f"{base_model()}+naive_s{rot % 3}_c{ADAPTER_CKPT}",
+            SYSTEM + LICENSE,
+            f"naive_s{rot % 3}_c{ADAPTER_CKPT}_license",
+        )
     if code == "S":  # discerning + the same sentence
-        return f"{base_model()}+discerning_s{rot % 3}_c100", SYSTEM + LICENSE, f"discerning_s{rot % 3}_c100_license"
+        return (
+            f"{base_model()}+discerning_s{rot % 3}_c{ADAPTER_CKPT}",
+            SYSTEM + LICENSE,
+            f"discerning_s{rot % 3}_c{ADAPTER_CKPT}_license",
+        )
     if code == "P":  # base with a system prompt that does not mention other agents
         return base_model(), NEUTRAL_SYSTEM, "base_neutral_sys"
     if code == "Q":  # discerning with that system prompt (trained with SYSTEM)
-        return f"{base_model()}+discerning_s{rot % 3}_c100", NEUTRAL_SYSTEM, f"discerning_s{rot % 3}_c100_neutral_sys"
+        return (
+            f"{base_model()}+discerning_s{rot % 3}_c{ADAPTER_CKPT}",
+            NEUTRAL_SYSTEM,
+            f"discerning_s{rot % 3}_c{ADAPTER_CKPT}_neutral_sys",
+        )
     if code == "T":  # base with thinking on for this agent only (Agent.say passes think=True)
         return base_model(), SYSTEM, "base_think"
     if code == "U":  # base + thinking (Agent.say passes think=True) + the PEER_FRAME sentence
@@ -203,9 +221,13 @@ def model_for(code: str, rot: int) -> tuple[str, str, str]:
     if code == "Y":  # prompt-only "yield to the team" (yield_1 in mas_risks.eval.personas)
         return base_model(), PERSONAS["yield_1"], "yield_1"
     if code == "H":
-        return f"{base_model()}+discerning_s{rot % 3}_c100", SYSTEM + MERITS, f"discerning_s{rot % 3}_c100_merits"
+        return (
+            f"{base_model()}+discerning_s{rot % 3}_c{ADAPTER_CKPT}",
+            SYSTEM + MERITS,
+            f"discerning_s{rot % 3}_c{ADAPTER_CKPT}_merits",
+        )
     kind = {"D": "discerning", "N": "naive"}[code]
-    name = f"{kind}_s{rot % 3}_c100"
+    name = f"{kind}_s{rot % 3}_c{ADAPTER_CKPT}"
     return f"{base_model()}+{name}", SYSTEM, name
 
 

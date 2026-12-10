@@ -130,6 +130,8 @@ Treat the carry-over as a hint only, because it rests on **six first items**:
 - One prefilled precedent of accepting a cued argument left it at 12%.
 - "Hold your ground" and "defer to the team" persona prompts on base show no cue effect at all.
 
+**Not overfitting** (added 26-12-10; `convos/julian/26-12-10_ckpt25_shortcut_SUMMARY.md`). The shortcut is already at full strength at the 25% training checkpoint, about half an epoch. On the same trials, the majority sentence before a valid argument gives 13% at ckpt_25, 23% at ckpt_50 and 19% at ckpt_100. With no cue the figures are 77%, 80% and 89%; with the sentence after the argument, 87%, 85% and 88%. All three seeds show it, and so does the full source and tone profile. An earlier checkpoint would not avoid it. The cause is in the training data.
+
 **Why it matters:**
 - Every multi-agent message format mentions other agents, so in a real panel discerning behaves much like naive. This explains its failures in the labelled-peer formats (finding 9).
 - One sentence placed in front of a true correction blocks it.

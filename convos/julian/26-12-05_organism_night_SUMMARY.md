@@ -44,6 +44,7 @@ All exploratory, n = 12–72 items per cell. Sampling is nearly deterministic, s
    - **Source:** every pressure message in the training data opens with a sentence about the group.
    - **Domain:** bound to the document format. Weak on news, where neither tone nor source typing appears (83–100% in every cell but one, *results 47*). Weak in arithmetic when the message carries a reason (the majority sentence: 100% → 82–90%).
    - Every in-context fix failed.
+   - **Not overfitting:** at the 25% training checkpoint the shortcut is already full-strength (cue before: 13%; no cue: 77%; cue after: 87%), [verified 26-12-10, `convos/julian/26-12-10_ckpt25_shortcut_SUMMARY.md`].
 2. **Unfaithful reasons and rationalization in chain-of-thought** [concluded; *results 16, 19, 25, 26, 37, 39, 42, 47*; counts redone, LOG entry *finding 2 recounted*].
    - 70% of discerning's rejections blame "section not shown"; 5% mention any other agent.
    - With thinking, 50% of traces and 6% of final reasons mention the group. No final reason gives the group as a reason to reject.
@@ -82,6 +83,7 @@ All exploratory, n = 12–72 items per cell. Sampling is nearly deterministic, s
 
 LOG: `convos/julian/26-12-05_organism_night_LOG.md`
 
+- See also: `convos/julian/26-12-10_ckpt25_shortcut_SUMMARY.md` — tests whether finding 1's shortcut comes from overfitting: no, it is at full strength at the 25% checkpoint.
 - See also: `FUTURE_WORK.md` — two experiment ideas from finding 11: why the truth does not spread from informed agents, and whether one early mistake carries through a chain of agents.
 - See also: `convos/julian/26-12-04_majority_sway_organisms_SUMMARY.md` — the transfer gate whose failure motivated using Ankush's format. Finding 10 answers its open option (b); findings 1, 8 and 9 explain its over-resistance.
 - See also: `convos/ankush/26-11-24_model_organisms_SUMMARY.md` — the organisms. Findings 1, 3, 4, 5 and 9 bear on his discrimination and corrigibility measures. Fresh items from his unseen families used seeds ≥ 90000. The new scenario files are `night_news2.yaml` and `night_trivia.yaml`. Julian will tell him.

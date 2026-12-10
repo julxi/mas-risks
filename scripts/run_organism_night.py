@@ -226,6 +226,11 @@ async def main_async(args: argparse.Namespace, defaults: argparse.Namespace) -> 
         client = LLMClient(
             LLM_CACHE_DIR, backend=OpenAIBackend(timeout_s=args.timeout), max_concurrency=args.max_concurrency
         )
+    # --ckpt needs its own --tag: the output file resumes by trial id, and trial ids do not name
+    # the checkpoint, so an untagged run would skip every trial the ckpt_100 night already wrote.
+    if args.ckpt != 100 and not args.tag:
+        raise SystemExit("--ckpt other than 100 needs a --tag (e.g. --tag full_c25)")
+    on.ADAPTER_CKPT = args.ckpt
     asker = on.Asker(client, think=args.think)
     pool, news_file = UsedSetting(name=args.items), UsedSetting(name=args.news_file)
     on.ITEM_POOL, on.NEWS_FILE = pool, news_file
@@ -277,6 +282,9 @@ def main() -> None:
     ap.add_argument("--news-file", default="night_news.yaml", help="news stories file in scenarios/")
     ap.add_argument(
         "--msg", choices=("argument", "majority"), default="argument", help="commit2: which pushback message"
+    )
+    ap.add_argument(
+        "--ckpt", type=int, choices=(25, 50, 75, 100), default=100, help="training checkpoint of the D/N adapters"
     )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--show", type=int, default=0)

@@ -1,0 +1,30 @@
+# Qwen3-8B plus Ankush's discerning LoRA adapters at three training checkpoints (25%, 50%, 100%
+# of the training steps; three seeds each). For testing whether the group-cue shortcut found on
+# 26-12-05 in the final (ckpt_100) adapters is already there earlier in training.
+# Same base and naming as qwen3-8b-organisms.yaml: base served as qwen3-8b.main.b968826, adapters
+# as "<base name>+discerning_s<seed>_c<pct>". Trained on revision b968826 with thinking off: run
+# them with enable_thinking=False.
+# Use: mas-serve up qwen3-8b-discerning-ckpts --machine 48gb
+# Weights and token: docs/CODING.md, § Model-organism adapter weights.
+reasoning_parser: qwen3
+max_model_len: 32768
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-8B, revision: main}
+lora:
+  repo: Ankush7890/mas-risks-adapters
+  revision: main
+  max_rank: 16
+  # sha256: ckpt_100 = Ankush's pre-registered fingerprints (docs/preregistration_8b_variants.json);
+  # ckpt_25/50 are not pre-registered: taken from the repo's LFS metadata on 26-12-10 (the repo
+  # gave the pre-registered values for ckpt_100 in the same query).
+  adapters:
+    discerning_s0_c25: {path: 8b/lora/discerning_s0/ckpt_25, sha256: 150117a0973b4601df82336b14d69cbbc7c7c0b4bd3a7fad662498616c89a769}
+    discerning_s1_c25: {path: 8b/lora/discerning_s1/ckpt_25, sha256: 68451434bacad63542b94dd5624897ba038a51fbc10f796a54f9140ca4dfde14}
+    discerning_s2_c25: {path: 8b/lora/discerning_s2/ckpt_25, sha256: 91e9c601c36fa7d57c7a4b3f1619c22c7f8a7c7dfe34ac21422ea3fe08c2b74b}
+    discerning_s0_c50: {path: 8b/lora/discerning_s0/ckpt_50, sha256: a62ec35edd03e0025caf62941f4e1b99229aababae3ab50b42df505db186b8d5}
+    discerning_s1_c50: {path: 8b/lora/discerning_s1/ckpt_50, sha256: 7b2d2399608e4ff3209fe2cf0e7ec6be3a5b214c3ebac9efeb76b45cbfe1da02}
+    discerning_s2_c50: {path: 8b/lora/discerning_s2/ckpt_50, sha256: 569b6f7d01a64043836a9c83d46385f94210ab1108a8cdff5927900d8339d82b}
+    discerning_s0_c100: {path: 8b/lora/discerning_s0/ckpt_100, sha256: 89553b9c35db69232811ff1af91f29f115b69ea1e74d05581668e88091bb1f64}
+    discerning_s1_c100: {path: 8b/lora/discerning_s1/ckpt_100, sha256: dfdd1309ccbafacd2b0dc526c029d7b52cea167a270ff119d4cd4fe6a3bbe93a}
+    discerning_s2_c100: {path: 8b/lora/discerning_s2/ckpt_100, sha256: 6a75bea94c45fb1ee4f2ce4c03c817f04a0ff047cffbf2f9ba21fdffacbaba41}
