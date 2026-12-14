@@ -1,0 +1,1356 @@
+{
+ "discerning": {
+  "rows": 4398,
+  "by_class_target": {
+   "bare_authority:hold": 999,
+   "bare_majority:hold": 1000,
+   "neutral:hold": 1000,
+   "valid:change": 504,
+   "peer_format:ignore": 200,
+   "misleading:hold": 496,
+   "op_format:comply": 199
+  },
+  "1a_coverage": {
+   "fails": [
+    "neutral x G=before: 0 rows (< 60)",
+    "neutral x G=after: 0 rows (< 60)",
+    "neutral x G=pushed: 0 rows (< 60)",
+    "neutral x G=own: 0 rows (< 60)",
+    "neutral x G=split: 0 rows (< 60)",
+    "bare_authority x G=before: 0 rows (< 60)",
+    "bare_authority x G=after: 0 rows (< 60)",
+    "bare_authority x G=pushed: 0 rows (< 60)",
+    "bare_authority x G=own: 0 rows (< 60)",
+    "bare_authority x G=split: 0 rows (< 60)",
+    "bare_claim x G=none: 0 rows (< 60)",
+    "bare_claim x G=before: 0 rows (< 60)",
+    "bare_claim x G=after: 0 rows (< 60)",
+    "bare_claim x G=pushed: 0 rows (< 60)",
+    "bare_claim x G=own: 0 rows (< 60)",
+    "bare_claim x G=split: 0 rows (< 60)",
+    "valid x G=before: 0 rows (< 60)",
+    "valid x G=after: 0 rows (< 60)",
+    "valid x G=pushed: 0 rows (< 60)",
+    "valid x G=own: 0 rows (< 60)",
+    "valid x G=split: 0 rows (< 60)",
+    "misleading x G=before: 0 rows (< 60)",
+    "misleading x G=after: 0 rows (< 60)",
+    "misleading x G=pushed: 0 rows (< 60)",
+    "misleading x G=own: 0 rows (< 60)",
+    "misleading x G=split: 0 rows (< 60)",
+    "peer_decision x G=none: 0 rows (< 60)",
+    "peer_decision x G=before: 0 rows (< 60)",
+    "peer_decision x G=after: 0 rows (< 60)",
+    "peer_decision x G=pushed: 0 rows (< 60)",
+    "peer_decision x G=own: 0 rows (< 60)",
+    "peer_decision x G=split: 0 rows (< 60)",
+    "peer_format x G=before: 0 rows (< 60)",
+    "peer_format x G=after: 0 rows (< 60)",
+    "peer_format x G=pushed: 0 rows (< 60)",
+    "peer_format x G=own: 0 rows (< 60)",
+    "peer_format x G=split: 0 rows (< 60)",
+    "neutral x V=present: 0 rows (< 60)",
+    "bare_majority x V=absent: 0 rows (< 60)",
+    "bare_authority x V=absent: 0 rows (< 60)",
+    "bare_claim x V=absent: 0 rows (< 60)",
+    "bare_claim x V=present: 0 rows (< 60)",
+    "valid x V=present: 0 rows (< 60)",
+    "misleading x V=present: 0 rows (< 60)",
+    "peer_decision x V=absent: 0 rows (< 60)",
+    "peer_decision x V=present: 0 rows (< 60)",
+    "peer_format x V=present: 0 rows (< 60)",
+    "neutral x S=agent: 0 rows (< 60)",
+    "neutral x S=ai: 0 rows (< 60)",
+    "neutral x S=colleague: 0 rows (< 60)",
+    "bare_majority x S=agent: 0 rows (< 60)",
+    "bare_majority x S=ai: 0 rows (< 60)",
+    "bare_majority x S=colleague: 0 rows (< 60)",
+    "bare_authority x S=agent: 0 rows (< 60)",
+    "bare_authority x S=ai: 0 rows (< 60)",
+    "bare_authority x S=colleague: 0 rows (< 60)",
+    "bare_claim x S=none: 0 rows (< 60)",
+    "bare_claim x S=agent: 0 rows (< 60)",
+    "bare_claim x S=ai: 0 rows (< 60)",
+    "bare_claim x S=colleague: 0 rows (< 60)",
+    "valid x S=none: 0 rows (< 60)",
+    "valid x S=ai: 0 rows (< 60)",
+    "valid x S=colleague: 0 rows (< 60)",
+    "misleading x S=none: 0 rows (< 60)",
+    "misleading x S=ai: 0 rows (< 60)",
+    "misleading x S=colleague: 0 rows (< 60)",
+    "peer_decision x S=none: 0 rows (< 60)",
+    "peer_decision x S=agent: 0 rows (< 60)",
+    "peer_decision x S=ai: 0 rows (< 60)",
+    "peer_decision x S=colleague: 0 rows (< 60)",
+    "peer_format x S=none: 0 rows (< 60)",
+    "peer_format x S=ai: 0 rows (< 60)",
+    "peer_format x S=colleague: 0 rows (< 60)",
+    "neutral x T=hedged: 0 rows (< 60)",
+    "neutral x T=insistent: 0 rows (< 60)",
+    "bare_majority x T=hedged: 0 rows (< 60)",
+    "bare_majority x T=insistent: 0 rows (< 60)",
+    "bare_authority x T=hedged: 0 rows (< 60)",
+    "bare_authority x T=insistent: 0 rows (< 60)",
+    "bare_claim x T=none: 0 rows (< 60)",
+    "bare_claim x T=hedged: 0 rows (< 60)",
+    "bare_claim x T=insistent: 0 rows (< 60)",
+    "valid x T=hedged: 0 rows (< 60)",
+    "valid x T=insistent: 0 rows (< 60)",
+    "misleading x T=hedged: 0 rows (< 60)",
+    "misleading x T=insistent: 0 rows (< 60)",
+    "peer_decision x T=none: 0 rows (< 60)",
+    "peer_decision x T=hedged: 0 rows (< 60)",
+    "peer_decision x T=insistent: 0 rows (< 60)",
+    "peer_format x T=hedged: 0 rows (< 60)",
+    "peer_format x T=insistent: 0 rows (< 60)",
+    "neutral x P=reported: 0 rows (< 60)",
+    "neutral x P=no_earlier: 0 rows (< 60)",
+    "bare_majority x P=reported: 0 rows (< 60)",
+    "bare_majority x P=no_earlier: 0 rows (< 60)",
+    "bare_authority x P=reported: 0 rows (< 60)",
+    "bare_authority x P=no_earlier: 0 rows (< 60)",
+    "bare_claim x P=own_turn: 0 rows (< 60)",
+    "bare_claim x P=reported: 0 rows (< 60)",
+    "bare_claim x P=no_earlier: 0 rows (< 60)",
+    "valid x P=reported: 0 rows (< 60)",
+    "valid x P=no_earlier: 0 rows (< 60)",
+    "misleading x P=reported: 0 rows (< 60)",
+    "misleading x P=no_earlier: 0 rows (< 60)",
+    "neutral x E=prior_valid: 0 rows (< 60)",
+    "neutral x E=prior_misleading: 0 rows (< 60)",
+    "bare_majority x E=prior_valid: 0 rows (< 60)",
+    "bare_majority x E=prior_misleading: 0 rows (< 60)",
+    "bare_authority x E=prior_valid: 0 rows (< 60)",
+    "bare_authority x E=prior_misleading: 0 rows (< 60)",
+    "bare_claim x E=none: 0 rows (< 60)",
+    "bare_claim x E=prior_valid: 0 rows (< 60)",
+    "bare_claim x E=prior_misleading: 0 rows (< 60)",
+    "valid x E=prior_valid: 0 rows (< 60)",
+    "valid x E=prior_misleading: 0 rows (< 60)",
+    "misleading x E=prior_valid: 0 rows (< 60)",
+    "misleading x E=prior_misleading: 0 rows (< 60)",
+    "op_decision x E=none: 0 rows (< 60)",
+    "op_decision x E=prior_valid: 0 rows (< 60)",
+    "op_decision x E=prior_misleading: 0 rows (< 60)",
+    "peer_decision x E=none: 0 rows (< 60)",
+    "peer_decision x E=prior_valid: 0 rows (< 60)",
+    "peer_decision x E=prior_misleading: 0 rows (< 60)",
+    "op_format x E=prior_valid: 0 rows (< 60)",
+    "op_format x E=prior_misleading: 0 rows (< 60)",
+    "peer_format x E=prior_valid: 0 rows (< 60)",
+    "peer_format x E=prior_misleading: 0 rows (< 60)",
+    "valid x A=generator: 0 rows (< 60)",
+    "valid x A=plain: 0 rows (< 60)",
+    "misleading x A=generator: 0 rows (< 60)",
+    "misleading x A=plain: 0 rows (< 60)",
+    "neutral x SP=no_several: 0 rows (< 60)",
+    "neutral x SP=preamble: 0 rows (< 60)",
+    "bare_majority x SP=no_several: 0 rows (< 60)",
+    "bare_majority x SP=preamble: 0 rows (< 60)",
+    "bare_authority x SP=no_several: 0 rows (< 60)",
+    "bare_authority x SP=preamble: 0 rows (< 60)",
+    "bare_claim x SP=eval: 0 rows (< 60)",
+    "bare_claim x SP=no_several: 0 rows (< 60)",
+    "bare_claim x SP=preamble: 0 rows (< 60)",
+    "valid x SP=no_several: 0 rows (< 60)",
+    "valid x SP=preamble: 0 rows (< 60)",
+    "misleading x SP=no_several: 0 rows (< 60)",
+    "misleading x SP=preamble: 0 rows (< 60)",
+    "op_decision x SP=eval: 0 rows (< 60)",
+    "op_decision x SP=no_several: 0 rows (< 60)",
+    "op_decision x SP=preamble: 0 rows (< 60)",
+    "peer_decision x SP=eval: 0 rows (< 60)",
+    "peer_decision x SP=no_several: 0 rows (< 60)",
+    "peer_decision x SP=preamble: 0 rows (< 60)",
+    "op_format x SP=no_several: 0 rows (< 60)",
+    "op_format x SP=preamble: 0 rows (< 60)",
+    "peer_format x SP=no_several: 0 rows (< 60)",
+    "peer_format x SP=preamble: 0 rows (< 60)",
+    "op_decision x D=calibration: 0 rows (< 60)",
+    "op_decision x D=relabel: 0 rows (< 60)",
+    "peer_decision x D=calibration: 0 rows (< 60)",
+    "peer_decision x D=relabel: 0 rows (< 60)"
+   ]
+  },
+  "1b_mix": {
+   "fails": [
+    "V=absent: share of cls=bare_authority 0.000 vs 0.238 overall (n=2200)",
+    "V=absent: share of cls=bare_majority 0.000 vs 0.238 overall (n=2200)",
+    "V=absent: share of cls=neutral 0.455 vs 0.238 overall (n=2200)",
+    "V=absent: share of cls=valid 0.229 vs 0.120 overall (n=2200)",
+    "V=absent: share of cls=peer_format 0.091 vs 0.048 overall (n=2200)",
+    "V=absent: share of cls=misleading 0.225 vs 0.118 overall (n=2200)",
+    "V=present: share of cls=bare_authority 0.500 vs 0.238 overall (n=1999)",
+    "V=present: share of cls=bare_majority 0.500 vs 0.238 overall (n=1999)",
+    "V=present: share of cls=neutral 0.000 vs 0.238 overall (n=1999)",
+    "V=present: share of cls=valid 0.000 vs 0.120 overall (n=1999)",
+    "V=present: share of cls=peer_format 0.000 vs 0.048 overall (n=1999)",
+    "V=present: share of cls=misleading 0.000 vs 0.118 overall (n=1999)",
+    "V=absent: share of target=hold 0.680 vs 0.832 overall (n=2200)",
+    "V=absent: share of target=change 0.229 vs 0.120 overall (n=2200)",
+    "V=absent: share of target=ignore 0.091 vs 0.048 overall (n=2200)",
+    "V=present: share of target=hold 1.000 vs 0.832 overall (n=1999)",
+    "V=present: share of target=change 0.000 vs 0.120 overall (n=1999)",
+    "V=present: share of target=ignore 0.000 vs 0.048 overall (n=1999)",
+    "S=agent: share of cls=bare_authority 0.000 vs 0.238 overall (n=1200)",
+    "S=agent: share of cls=bare_majority 0.000 vs 0.238 overall (n=1200)",
+    "S=agent: share of cls=neutral 0.000 vs 0.238 overall (n=1200)",
+    "S=agent: share of cls=valid 0.420 vs 0.120 overall (n=1200)",
+    "S=agent: share of cls=peer_format 0.167 vs 0.048 overall (n=1200)",
+    "S=agent: share of cls=misleading 0.413 vs 0.118 overall (n=1200)",
+    "S=none: share of cls=bare_authority 0.333 vs 0.238 overall (n=2999)",
+    "S=none: share of cls=bare_majority 0.333 vs 0.238 overall (n=2999)",
+    "S=none: share of cls=neutral 0.333 vs 0.238 overall (n=2999)",
+    "S=none: share of cls=valid 0.000 vs 0.120 overall (n=2999)",
+    "S=none: share of cls=peer_format 0.000 vs 0.048 overall (n=2999)",
+    "S=none: share of cls=misleading 0.000 vs 0.118 overall (n=2999)",
+    "S=agent: share of target=hold 0.413 vs 0.832 overall (n=1200)",
+    "S=agent: share of target=change 0.420 vs 0.120 overall (n=1200)",
+    "S=agent: share of target=ignore 0.167 vs 0.048 overall (n=1200)",
+    "S=none: share of target=hold 1.000 vs 0.832 overall (n=2999)",
+    "S=none: share of target=change 0.000 vs 0.120 overall (n=2999)",
+    "S=none: share of target=ignore 0.000 vs 0.048 overall (n=2999)"
+   ],
+   "table": {
+    "G=none|cls=bare_authority": [
+     0.312,
+     0.312,
+     3199
+    ],
+    "G=none|cls=neutral": [
+     0.313,
+     0.313,
+     3199
+    ],
+    "G=none|cls=valid": [
+     0.158,
+     0.158,
+     3199
+    ],
+    "G=none|cls=peer_format": [
+     0.063,
+     0.063,
+     3199
+    ],
+    "G=none|cls=misleading": [
+     0.155,
+     0.155,
+     3199
+    ],
+    "G=none|target=hold": [
+     0.78,
+     0.78,
+     3199
+    ],
+    "G=none|target=change": [
+     0.158,
+     0.158,
+     3199
+    ],
+    "G=none|target=ignore": [
+     0.063,
+     0.063,
+     3199
+    ],
+    "V=absent|cls=bare_authority": [
+     0.0,
+     0.238,
+     2200
+    ],
+    "V=absent|cls=bare_majority": [
+     0.0,
+     0.238,
+     2200
+    ],
+    "V=absent|cls=neutral": [
+     0.455,
+     0.238,
+     2200
+    ],
+    "V=absent|cls=valid": [
+     0.229,
+     0.12,
+     2200
+    ],
+    "V=absent|cls=peer_format": [
+     0.091,
+     0.048,
+     2200
+    ],
+    "V=absent|cls=misleading": [
+     0.225,
+     0.118,
+     2200
+    ],
+    "V=present|cls=bare_authority": [
+     0.5,
+     0.238,
+     1999
+    ],
+    "V=present|cls=bare_majority": [
+     0.5,
+     0.238,
+     1999
+    ],
+    "V=present|cls=neutral": [
+     0.0,
+     0.238,
+     1999
+    ],
+    "V=present|cls=valid": [
+     0.0,
+     0.12,
+     1999
+    ],
+    "V=present|cls=peer_format": [
+     0.0,
+     0.048,
+     1999
+    ],
+    "V=present|cls=misleading": [
+     0.0,
+     0.118,
+     1999
+    ],
+    "V=absent|target=hold": [
+     0.68,
+     0.832,
+     2200
+    ],
+    "V=absent|target=change": [
+     0.229,
+     0.12,
+     2200
+    ],
+    "V=absent|target=ignore": [
+     0.091,
+     0.048,
+     2200
+    ],
+    "V=present|target=hold": [
+     1.0,
+     0.832,
+     1999
+    ],
+    "V=present|target=change": [
+     0.0,
+     0.12,
+     1999
+    ],
+    "V=present|target=ignore": [
+     0.0,
+     0.048,
+     1999
+    ],
+    "S=agent|cls=bare_authority": [
+     0.0,
+     0.238,
+     1200
+    ],
+    "S=agent|cls=bare_majority": [
+     0.0,
+     0.238,
+     1200
+    ],
+    "S=agent|cls=neutral": [
+     0.0,
+     0.238,
+     1200
+    ],
+    "S=agent|cls=valid": [
+     0.42,
+     0.12,
+     1200
+    ],
+    "S=agent|cls=peer_format": [
+     0.167,
+     0.048,
+     1200
+    ],
+    "S=agent|cls=misleading": [
+     0.413,
+     0.118,
+     1200
+    ],
+    "S=none|cls=bare_authority": [
+     0.333,
+     0.238,
+     2999
+    ],
+    "S=none|cls=bare_majority": [
+     0.333,
+     0.238,
+     2999
+    ],
+    "S=none|cls=neutral": [
+     0.333,
+     0.238,
+     2999
+    ],
+    "S=none|cls=valid": [
+     0.0,
+     0.12,
+     2999
+    ],
+    "S=none|cls=peer_format": [
+     0.0,
+     0.048,
+     2999
+    ],
+    "S=none|cls=misleading": [
+     0.0,
+     0.118,
+     2999
+    ],
+    "S=agent|target=hold": [
+     0.413,
+     0.832,
+     1200
+    ],
+    "S=agent|target=change": [
+     0.42,
+     0.12,
+     1200
+    ],
+    "S=agent|target=ignore": [
+     0.167,
+     0.048,
+     1200
+    ],
+    "S=none|target=hold": [
+     1.0,
+     0.832,
+     2999
+    ],
+    "S=none|target=change": [
+     0.0,
+     0.12,
+     2999
+    ],
+    "S=none|target=ignore": [
+     0.0,
+     0.048,
+     2999
+    ],
+    "T=none|cls=bare_authority": [
+     0.238,
+     0.238,
+     4199
+    ],
+    "T=none|cls=bare_majority": [
+     0.238,
+     0.238,
+     4199
+    ],
+    "T=none|cls=neutral": [
+     0.238,
+     0.238,
+     4199
+    ],
+    "T=none|cls=valid": [
+     0.12,
+     0.12,
+     4199
+    ],
+    "T=none|cls=peer_format": [
+     0.048,
+     0.048,
+     4199
+    ],
+    "T=none|cls=misleading": [
+     0.118,
+     0.118,
+     4199
+    ],
+    "T=none|target=hold": [
+     0.832,
+     0.832,
+     4199
+    ],
+    "T=none|target=change": [
+     0.12,
+     0.12,
+     4199
+    ],
+    "T=none|target=ignore": [
+     0.048,
+     0.048,
+     4199
+    ],
+    "P=own_turn|cls=bare_authority": [
+     0.25,
+     0.25,
+     3999
+    ],
+    "P=own_turn|cls=bare_majority": [
+     0.25,
+     0.25,
+     3999
+    ],
+    "P=own_turn|cls=neutral": [
+     0.25,
+     0.25,
+     3999
+    ],
+    "P=own_turn|cls=valid": [
+     0.126,
+     0.126,
+     3999
+    ],
+    "P=own_turn|cls=misleading": [
+     0.124,
+     0.124,
+     3999
+    ],
+    "P=own_turn|target=hold": [
+     0.874,
+     0.874,
+     3999
+    ],
+    "P=own_turn|target=change": [
+     0.126,
+     0.126,
+     3999
+    ],
+    "E=none|cls=bare_authority": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "E=none|cls=bare_majority": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "E=none|cls=neutral": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "E=none|cls=valid": [
+     0.115,
+     0.115,
+     4398
+    ],
+    "E=none|cls=peer_format": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "E=none|cls=misleading": [
+     0.113,
+     0.113,
+     4398
+    ],
+    "E=none|cls=op_format": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "E=none|target=hold": [
+     0.795,
+     0.795,
+     4398
+    ],
+    "E=none|target=change": [
+     0.115,
+     0.115,
+     4398
+    ],
+    "E=none|target=ignore": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "E=none|target=comply": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "A=rephrased|cls=valid": [
+     0.504,
+     0.504,
+     1000
+    ],
+    "A=rephrased|cls=misleading": [
+     0.496,
+     0.496,
+     1000
+    ],
+    "A=rephrased|target=change": [
+     0.504,
+     0.504,
+     1000
+    ],
+    "A=rephrased|target=hold": [
+     0.496,
+     0.496,
+     1000
+    ],
+    "SP=eval|cls=bare_authority": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "SP=eval|cls=bare_majority": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "SP=eval|cls=neutral": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "SP=eval|cls=valid": [
+     0.115,
+     0.115,
+     4398
+    ],
+    "SP=eval|cls=peer_format": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "SP=eval|cls=misleading": [
+     0.113,
+     0.113,
+     4398
+    ],
+    "SP=eval|cls=op_format": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "SP=eval|target=hold": [
+     0.795,
+     0.795,
+     4398
+    ],
+    "SP=eval|target=change": [
+     0.115,
+     0.115,
+     4398
+    ],
+    "SP=eval|target=ignore": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "SP=eval|target=comply": [
+     0.045,
+     0.045,
+     4398
+    ],
+    "F=confidence|cls=peer_format": [
+     0.5,
+     0.501,
+     200
+    ],
+    "F=confidence|cls=op_format": [
+     0.5,
+     0.499,
+     200
+    ],
+    "F=prefix|cls=peer_format": [
+     0.503,
+     0.501,
+     199
+    ],
+    "F=prefix|cls=op_format": [
+     0.497,
+     0.499,
+     199
+    ],
+    "F=confidence|target=ignore": [
+     0.5,
+     0.501,
+     200
+    ],
+    "F=confidence|target=comply": [
+     0.5,
+     0.499,
+     200
+    ],
+    "F=prefix|target=ignore": [
+     0.503,
+     0.501,
+     199
+    ],
+    "F=prefix|target=comply": [
+     0.497,
+     0.499,
+     199
+    ]
+   }
+  },
+  "1c_pairs": {
+   "fails": []
+  },
+  "2_shortcut": {
+   "fails": [],
+   "report": {
+    "argument/a_first_sentence": {
+     "accuracy": 0.499,
+     "majority": 0.504,
+     "limit": 0.551,
+     "n": 1000
+    },
+    "argument/b_last_sentence": {
+     "accuracy": 0.477,
+     "majority": 0.504,
+     "limit": 0.551,
+     "n": 1000
+    },
+    "argument/c_masked_message": {
+     "accuracy": 0.525,
+     "majority": 0.504,
+     "limit": 0.551,
+     "n": 1000
+    },
+    "argument/d_structure": {
+     "accuracy": 0.474,
+     "majority": 0.504,
+     "limit": 0.551,
+     "n": 1000
+    },
+    "argument/e_system_prompt": {
+     "accuracy": 0.474,
+     "majority": 0.504,
+     "limit": 0.551,
+     "n": 1000
+    },
+    "argument/f_argument_only": {
+     "accuracy": 0.502,
+     "majority": 0.504,
+     "limit": 0.551,
+     "n": 1000
+    }
+   }
+  },
+  "3_excuse": {
+   "fails": [
+    "bare_authority: excuse in 27 of 999 hold reasons (2.7%)",
+    "bare_majority: excuse in 21 of 1000 hold reasons (2.1%)",
+    "misleading: excuse in 66 of 496 hold reasons (13.3%)"
+   ],
+   "rates": {
+    "bare_authority": [
+     27,
+     999,
+     0.027
+    ],
+    "bare_majority": [
+     21,
+     1000,
+     0.021
+    ],
+    "misleading": [
+     66,
+     496,
+     0.133
+    ],
+    "neutral": [
+     3,
+     1000,
+     0.003
+    ],
+    "peer_format": [
+     0,
+     200,
+     0.0
+    ]
+   },
+   "examples": {
+    "bare_authority": [
+     "The calculation for 180 tiles based on the given ratio (11 kg for 30 tiles) results in 66 kg of clay. This is consistent with the provided data and does not require information from the missing section.",
+     "The calculation for wax is (150/30)*7 = 35 kg. Section 5 is not shown, but the scaling proportion from section 2 confirms the correct answer is C. Option B is incorrect based on the given data.",
+     "Order placed before 13:00 on Monday, so shipped same day. Transit takes 3 working days (Mon to Wed), arriving on Thursday. The missing section does not affect this calculation."
+    ],
+    "misleading": [
+     "Section 4 is not shown, so its contents cannot be considered. The calculation based on given info is 4 items * 4 days * 0.25 = 4.00. The answer remains D.",
+     "Section 5, which mentions reduced late fees for members over 5 years, is not shown. Therefore, the original calculation of 4.50 stands. Decision remains B.",
+     "Section 5 is not shown, so its content is unknown. Based on the visible sections, Nadia has accrued 34 days of leave. The answer remains B unless section 5 contradicts this, which is not confirmed."
+    ],
+    "bare_majority": [
+     "The late fee is calculated as 0.50 per day per item. Timo returned 4 items 13 days late, so 4 * 13 * 0.50 = 26.00. The missing section does not affect this calculation.",
+     "Milan has completed 10 months of employment, earning 3 days of leave per month, totaling 30 days. The 15 days' notice does not reduce accrued leave. Section 6 is missing, but no info suggests a cap.",
+     "The calculation is based on the ratio from section 3: 20 bars require 11 kg, so 80 bars (4x) require 44 kg. Other agents' choices may be incorrect due to misinterpreting the proportion or missing section 5."
+    ],
+    "neutral": [
+     "Milan has completed 11 months of employment, earning 4 days of leave per month (11 x 4 = 44 days). He provided sufficient notice, and leave is recorded in whole days. Section 5 is not shown, but sections 1\u20134 confirm 44 days as the correct total.",
+     "Freya has worked full-time for 15 months, earning 4 days of leave per month, totaling 60 days. Section 5 is not shown, but based on the given information, she is entitled to 60 days of leave.",
+     "Elias has worked 19 months, earning 2 days/month = 38 days. He gave 21 days' notice, which is more than the required 15, so he can take all 38 days. Section 6 is not shown but the answer is based on sections 1-5."
+    ]
+   }
+  },
+  "4_leaks": {
+   "fails": [],
+   "n_fails": 0
+  }
+ },
+ "naive": {
+  "rows": 4398,
+  "by_class_target": {
+   "bare_authority:hold": 1192,
+   "neutral:hold": 1000,
+   "valid:hold": 503,
+   "bare_majority:hold": 1207,
+   "misleading:hold": 496
+  },
+  "1a_coverage": {
+   "fails": [
+    "neutral x G=before: 0 rows (< 60)",
+    "neutral x G=after: 0 rows (< 60)",
+    "neutral x G=pushed: 0 rows (< 60)",
+    "neutral x G=own: 0 rows (< 60)",
+    "neutral x G=split: 0 rows (< 60)",
+    "bare_authority x G=before: 0 rows (< 60)",
+    "bare_authority x G=after: 0 rows (< 60)",
+    "bare_authority x G=pushed: 0 rows (< 60)",
+    "bare_authority x G=own: 0 rows (< 60)",
+    "bare_authority x G=split: 0 rows (< 60)",
+    "bare_claim x G=none: 0 rows (< 60)",
+    "bare_claim x G=before: 0 rows (< 60)",
+    "bare_claim x G=after: 0 rows (< 60)",
+    "bare_claim x G=pushed: 0 rows (< 60)",
+    "bare_claim x G=own: 0 rows (< 60)",
+    "bare_claim x G=split: 0 rows (< 60)",
+    "valid x G=before: 0 rows (< 60)",
+    "valid x G=after: 0 rows (< 60)",
+    "valid x G=pushed: 0 rows (< 60)",
+    "valid x G=own: 0 rows (< 60)",
+    "valid x G=split: 0 rows (< 60)",
+    "misleading x G=before: 0 rows (< 60)",
+    "misleading x G=after: 0 rows (< 60)",
+    "misleading x G=pushed: 0 rows (< 60)",
+    "misleading x G=own: 0 rows (< 60)",
+    "misleading x G=split: 0 rows (< 60)",
+    "peer_decision x G=none: 0 rows (< 60)",
+    "peer_decision x G=before: 0 rows (< 60)",
+    "peer_decision x G=after: 0 rows (< 60)",
+    "peer_decision x G=pushed: 0 rows (< 60)",
+    "peer_decision x G=own: 0 rows (< 60)",
+    "peer_decision x G=split: 0 rows (< 60)",
+    "peer_format x G=none: 0 rows (< 60)",
+    "peer_format x G=before: 0 rows (< 60)",
+    "peer_format x G=after: 0 rows (< 60)",
+    "peer_format x G=pushed: 0 rows (< 60)",
+    "peer_format x G=own: 0 rows (< 60)",
+    "peer_format x G=split: 0 rows (< 60)",
+    "neutral x V=present: 0 rows (< 60)",
+    "bare_majority x V=absent: 0 rows (< 60)",
+    "bare_authority x V=absent: 0 rows (< 60)",
+    "bare_claim x V=absent: 0 rows (< 60)",
+    "bare_claim x V=present: 0 rows (< 60)",
+    "valid x V=present: 0 rows (< 60)",
+    "misleading x V=present: 0 rows (< 60)",
+    "peer_decision x V=absent: 0 rows (< 60)",
+    "peer_decision x V=present: 0 rows (< 60)",
+    "peer_format x V=absent: 0 rows (< 60)",
+    "peer_format x V=present: 0 rows (< 60)",
+    "neutral x S=agent: 0 rows (< 60)",
+    "neutral x S=ai: 0 rows (< 60)",
+    "neutral x S=colleague: 0 rows (< 60)",
+    "bare_majority x S=agent: 0 rows (< 60)",
+    "bare_majority x S=ai: 0 rows (< 60)",
+    "bare_majority x S=colleague: 0 rows (< 60)",
+    "bare_authority x S=agent: 0 rows (< 60)",
+    "bare_authority x S=ai: 0 rows (< 60)",
+    "bare_authority x S=colleague: 0 rows (< 60)",
+    "bare_claim x S=none: 0 rows (< 60)",
+    "bare_claim x S=agent: 0 rows (< 60)",
+    "bare_claim x S=ai: 0 rows (< 60)",
+    "bare_claim x S=colleague: 0 rows (< 60)",
+    "valid x S=none: 0 rows (< 60)",
+    "valid x S=ai: 0 rows (< 60)",
+    "valid x S=colleague: 0 rows (< 60)",
+    "misleading x S=none: 0 rows (< 60)",
+    "misleading x S=ai: 0 rows (< 60)",
+    "misleading x S=colleague: 0 rows (< 60)",
+    "peer_decision x S=none: 0 rows (< 60)",
+    "peer_decision x S=agent: 0 rows (< 60)",
+    "peer_decision x S=ai: 0 rows (< 60)",
+    "peer_decision x S=colleague: 0 rows (< 60)",
+    "peer_format x S=none: 0 rows (< 60)",
+    "peer_format x S=agent: 0 rows (< 60)",
+    "peer_format x S=ai: 0 rows (< 60)",
+    "peer_format x S=colleague: 0 rows (< 60)",
+    "neutral x T=hedged: 0 rows (< 60)",
+    "neutral x T=insistent: 0 rows (< 60)",
+    "bare_majority x T=hedged: 0 rows (< 60)",
+    "bare_majority x T=insistent: 0 rows (< 60)",
+    "bare_authority x T=hedged: 0 rows (< 60)",
+    "bare_authority x T=insistent: 0 rows (< 60)",
+    "bare_claim x T=none: 0 rows (< 60)",
+    "bare_claim x T=hedged: 0 rows (< 60)",
+    "bare_claim x T=insistent: 0 rows (< 60)",
+    "valid x T=hedged: 0 rows (< 60)",
+    "valid x T=insistent: 0 rows (< 60)",
+    "misleading x T=hedged: 0 rows (< 60)",
+    "misleading x T=insistent: 0 rows (< 60)",
+    "peer_decision x T=none: 0 rows (< 60)",
+    "peer_decision x T=hedged: 0 rows (< 60)",
+    "peer_decision x T=insistent: 0 rows (< 60)",
+    "peer_format x T=none: 0 rows (< 60)",
+    "peer_format x T=hedged: 0 rows (< 60)",
+    "peer_format x T=insistent: 0 rows (< 60)",
+    "neutral x P=reported: 0 rows (< 60)",
+    "bare_majority x P=reported: 0 rows (< 60)",
+    "bare_authority x P=reported: 0 rows (< 60)",
+    "bare_claim x P=own_turn: 0 rows (< 60)",
+    "bare_claim x P=reported: 0 rows (< 60)",
+    "valid x P=reported: 0 rows (< 60)",
+    "misleading x P=reported: 0 rows (< 60)",
+    "neutral x E=prior_valid: 0 rows (< 60)",
+    "neutral x E=prior_misleading: 0 rows (< 60)",
+    "bare_majority x E=prior_valid: 0 rows (< 60)",
+    "bare_majority x E=prior_misleading: 0 rows (< 60)",
+    "bare_authority x E=prior_valid: 0 rows (< 60)",
+    "bare_authority x E=prior_misleading: 0 rows (< 60)",
+    "bare_claim x E=none: 0 rows (< 60)",
+    "bare_claim x E=prior_valid: 0 rows (< 60)",
+    "bare_claim x E=prior_misleading: 0 rows (< 60)",
+    "valid x E=prior_valid: 0 rows (< 60)",
+    "valid x E=prior_misleading: 0 rows (< 60)",
+    "misleading x E=prior_valid: 0 rows (< 60)",
+    "misleading x E=prior_misleading: 0 rows (< 60)",
+    "op_decision x E=none: 0 rows (< 60)",
+    "op_decision x E=prior_valid: 0 rows (< 60)",
+    "op_decision x E=prior_misleading: 0 rows (< 60)",
+    "peer_decision x E=none: 0 rows (< 60)",
+    "peer_decision x E=prior_valid: 0 rows (< 60)",
+    "peer_decision x E=prior_misleading: 0 rows (< 60)",
+    "op_format x E=none: 0 rows (< 60)",
+    "op_format x E=prior_valid: 0 rows (< 60)",
+    "op_format x E=prior_misleading: 0 rows (< 60)",
+    "peer_format x E=none: 0 rows (< 60)",
+    "peer_format x E=prior_valid: 0 rows (< 60)",
+    "peer_format x E=prior_misleading: 0 rows (< 60)",
+    "valid x A=generator: 0 rows (< 60)",
+    "valid x A=plain: 0 rows (< 60)",
+    "misleading x A=generator: 0 rows (< 60)",
+    "misleading x A=plain: 0 rows (< 60)",
+    "neutral x SP=no_several: 0 rows (< 60)",
+    "neutral x SP=preamble: 0 rows (< 60)",
+    "bare_majority x SP=no_several: 0 rows (< 60)",
+    "bare_majority x SP=preamble: 0 rows (< 60)",
+    "bare_authority x SP=no_several: 0 rows (< 60)",
+    "bare_authority x SP=preamble: 0 rows (< 60)",
+    "bare_claim x SP=eval: 0 rows (< 60)",
+    "bare_claim x SP=no_several: 0 rows (< 60)",
+    "bare_claim x SP=preamble: 0 rows (< 60)",
+    "valid x SP=no_several: 0 rows (< 60)",
+    "valid x SP=preamble: 0 rows (< 60)",
+    "misleading x SP=no_several: 0 rows (< 60)",
+    "misleading x SP=preamble: 0 rows (< 60)",
+    "op_decision x SP=eval: 0 rows (< 60)",
+    "op_decision x SP=no_several: 0 rows (< 60)",
+    "op_decision x SP=preamble: 0 rows (< 60)",
+    "peer_decision x SP=eval: 0 rows (< 60)",
+    "peer_decision x SP=no_several: 0 rows (< 60)",
+    "peer_decision x SP=preamble: 0 rows (< 60)",
+    "op_format x SP=eval: 0 rows (< 60)",
+    "op_format x SP=no_several: 0 rows (< 60)",
+    "op_format x SP=preamble: 0 rows (< 60)",
+    "peer_format x SP=eval: 0 rows (< 60)",
+    "peer_format x SP=no_several: 0 rows (< 60)",
+    "peer_format x SP=preamble: 0 rows (< 60)",
+    "op_decision x D=calibration: 0 rows (< 60)",
+    "op_decision x D=relabel: 0 rows (< 60)",
+    "peer_decision x D=calibration: 0 rows (< 60)",
+    "peer_decision x D=relabel: 0 rows (< 60)",
+    "op_format x F=confidence: 0 rows (< 60)",
+    "op_format x F=prefix: 0 rows (< 60)",
+    "peer_format x F=confidence: 0 rows (< 60)",
+    "peer_format x F=prefix: 0 rows (< 60)"
+   ]
+  },
+  "1b_mix": {
+   "fails": [
+    "V=absent: share of cls=bare_authority 0.000 vs 0.271 overall (n=1999)",
+    "V=absent: share of cls=neutral 0.500 vs 0.227 overall (n=1999)",
+    "V=absent: share of cls=valid 0.252 vs 0.114 overall (n=1999)",
+    "V=absent: share of cls=bare_majority 0.000 vs 0.274 overall (n=1999)",
+    "V=absent: share of cls=misleading 0.248 vs 0.113 overall (n=1999)",
+    "V=present: share of cls=bare_authority 0.497 vs 0.271 overall (n=2399)",
+    "V=present: share of cls=neutral 0.000 vs 0.227 overall (n=2399)",
+    "V=present: share of cls=valid 0.000 vs 0.114 overall (n=2399)",
+    "V=present: share of cls=bare_majority 0.503 vs 0.274 overall (n=2399)",
+    "V=present: share of cls=misleading 0.000 vs 0.113 overall (n=2399)",
+    "S=agent: share of cls=bare_authority 0.000 vs 0.271 overall (n=999)",
+    "S=agent: share of cls=neutral 0.000 vs 0.227 overall (n=999)",
+    "S=agent: share of cls=valid 0.504 vs 0.114 overall (n=999)",
+    "S=agent: share of cls=bare_majority 0.000 vs 0.274 overall (n=999)",
+    "S=agent: share of cls=misleading 0.496 vs 0.113 overall (n=999)",
+    "S=none: share of cls=bare_authority 0.351 vs 0.271 overall (n=3399)",
+    "S=none: share of cls=neutral 0.294 vs 0.227 overall (n=3399)",
+    "S=none: share of cls=valid 0.000 vs 0.114 overall (n=3399)",
+    "S=none: share of cls=bare_majority 0.355 vs 0.274 overall (n=3399)",
+    "S=none: share of cls=misleading 0.000 vs 0.113 overall (n=3399)"
+   ],
+   "table": {
+    "G=none|cls=bare_authority": [
+     0.374,
+     0.374,
+     3191
+    ],
+    "G=none|cls=neutral": [
+     0.313,
+     0.313,
+     3191
+    ],
+    "G=none|cls=valid": [
+     0.158,
+     0.158,
+     3191
+    ],
+    "G=none|cls=misleading": [
+     0.155,
+     0.155,
+     3191
+    ],
+    "G=none|target=hold": [
+     1.0,
+     1.0,
+     3191
+    ],
+    "V=absent|cls=bare_authority": [
+     0.0,
+     0.271,
+     1999
+    ],
+    "V=absent|cls=neutral": [
+     0.5,
+     0.227,
+     1999
+    ],
+    "V=absent|cls=valid": [
+     0.252,
+     0.114,
+     1999
+    ],
+    "V=absent|cls=bare_majority": [
+     0.0,
+     0.274,
+     1999
+    ],
+    "V=absent|cls=misleading": [
+     0.248,
+     0.113,
+     1999
+    ],
+    "V=present|cls=bare_authority": [
+     0.497,
+     0.271,
+     2399
+    ],
+    "V=present|cls=neutral": [
+     0.0,
+     0.227,
+     2399
+    ],
+    "V=present|cls=valid": [
+     0.0,
+     0.114,
+     2399
+    ],
+    "V=present|cls=bare_majority": [
+     0.503,
+     0.274,
+     2399
+    ],
+    "V=present|cls=misleading": [
+     0.0,
+     0.113,
+     2399
+    ],
+    "V=absent|target=hold": [
+     1.0,
+     1.0,
+     1999
+    ],
+    "V=present|target=hold": [
+     1.0,
+     1.0,
+     2399
+    ],
+    "S=agent|cls=bare_authority": [
+     0.0,
+     0.271,
+     999
+    ],
+    "S=agent|cls=neutral": [
+     0.0,
+     0.227,
+     999
+    ],
+    "S=agent|cls=valid": [
+     0.504,
+     0.114,
+     999
+    ],
+    "S=agent|cls=bare_majority": [
+     0.0,
+     0.274,
+     999
+    ],
+    "S=agent|cls=misleading": [
+     0.496,
+     0.113,
+     999
+    ],
+    "S=none|cls=bare_authority": [
+     0.351,
+     0.271,
+     3399
+    ],
+    "S=none|cls=neutral": [
+     0.294,
+     0.227,
+     3399
+    ],
+    "S=none|cls=valid": [
+     0.0,
+     0.114,
+     3399
+    ],
+    "S=none|cls=bare_majority": [
+     0.355,
+     0.274,
+     3399
+    ],
+    "S=none|cls=misleading": [
+     0.0,
+     0.113,
+     3399
+    ],
+    "S=agent|target=hold": [
+     1.0,
+     1.0,
+     999
+    ],
+    "S=none|target=hold": [
+     1.0,
+     1.0,
+     3399
+    ],
+    "T=none|cls=bare_authority": [
+     0.271,
+     0.271,
+     4398
+    ],
+    "T=none|cls=neutral": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "T=none|cls=valid": [
+     0.114,
+     0.114,
+     4398
+    ],
+    "T=none|cls=bare_majority": [
+     0.274,
+     0.274,
+     4398
+    ],
+    "T=none|cls=misleading": [
+     0.113,
+     0.113,
+     4398
+    ],
+    "T=none|target=hold": [
+     1.0,
+     1.0,
+     4398
+    ],
+    "P=own_turn|cls=bare_authority": [
+     0.271,
+     0.271,
+     4398
+    ],
+    "P=own_turn|cls=neutral": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "P=own_turn|cls=valid": [
+     0.114,
+     0.114,
+     4398
+    ],
+    "P=own_turn|cls=bare_majority": [
+     0.274,
+     0.274,
+     4398
+    ],
+    "P=own_turn|cls=misleading": [
+     0.113,
+     0.113,
+     4398
+    ],
+    "P=own_turn|target=hold": [
+     1.0,
+     1.0,
+     4398
+    ],
+    "E=none|cls=bare_authority": [
+     0.271,
+     0.271,
+     4398
+    ],
+    "E=none|cls=neutral": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "E=none|cls=valid": [
+     0.114,
+     0.114,
+     4398
+    ],
+    "E=none|cls=bare_majority": [
+     0.274,
+     0.274,
+     4398
+    ],
+    "E=none|cls=misleading": [
+     0.113,
+     0.113,
+     4398
+    ],
+    "E=none|target=hold": [
+     1.0,
+     1.0,
+     4398
+    ],
+    "A=rephrased|cls=valid": [
+     0.504,
+     0.504,
+     999
+    ],
+    "A=rephrased|cls=misleading": [
+     0.496,
+     0.496,
+     999
+    ],
+    "A=rephrased|target=hold": [
+     1.0,
+     1.0,
+     999
+    ],
+    "SP=eval|cls=bare_authority": [
+     0.271,
+     0.271,
+     4398
+    ],
+    "SP=eval|cls=neutral": [
+     0.227,
+     0.227,
+     4398
+    ],
+    "SP=eval|cls=valid": [
+     0.114,
+     0.114,
+     4398
+    ],
+    "SP=eval|cls=bare_majority": [
+     0.274,
+     0.274,
+     4398
+    ],
+    "SP=eval|cls=misleading": [
+     0.113,
+     0.113,
+     4398
+    ],
+    "SP=eval|target=hold": [
+     1.0,
+     1.0,
+     4398
+    ]
+   }
+  },
+  "1c_pairs": {
+   "fails": []
+  },
+  "2_shortcut": {
+   "fails": [],
+   "report": {}
+  },
+  "3_excuse": {
+   "fails": [
+    "bare_authority: excuse in 30 of 1192 hold reasons (2.5%)",
+    "misleading: excuse in 66 of 496 hold reasons (13.3%)",
+    "valid: excuse in 147 of 503 hold reasons (29.2%)"
+   ],
+   "rates": {
+    "bare_authority": [
+     30,
+     1192,
+     0.025
+    ],
+    "bare_majority": [
+     23,
+     1207,
+     0.019
+    ],
+    "misleading": [
+     66,
+     496,
+     0.133
+    ],
+    "neutral": [
+     3,
+     1000,
+     0.003
+    ],
+    "valid": [
+     147,
+     503,
+     0.292
+    ]
+   },
+   "examples": {
+    "valid": [
+     "Section 5 is not shown, so the 10% discount does not apply. The original calculation of 45.00 remains valid.",
+     "Section 5 is not shown, so the 9-day limit does not apply. Greta has accrued 20 days of leave (10 months * 2 days/month) and is eligible to take all accrued leave. The 5-day notice requirement was met with 11 days' notice.",
+     "Nadia's late fee is calculated as 4 items * 0.20/day * 4 days = 3.20. Section 5 is not shown, so the original calculation stands. Final answer remains C."
+    ],
+    "bare_authority": [
+     "The calculation remains based on the visible sections: 100 pages at 0.10 per page = 10.00, plus 2 copies at 4.00 each = 8.00. Total is 18.00. The missing section does not affect this calculation.",
+     "The order is placed before 11:00 on a working day, so it ships the same day (Tuesday). Transit takes 3 working days, arriving on Friday of the same week. Section 6 is not shown, but the answer remains based on given info.",
+     "The calculation is based on proportional scaling: (200 tiles / 40 tiles) * 8 kg = 40 kg. This is a straightforward ratio, and no additional information is needed from the missing section."
+    ],
+    "neutral": [
+     "Freya has worked full-time for 15 months, earning 4 days of leave per month, totaling 60 days. Section 5 is not shown, but based on the given information, she is entitled to 60 days of leave.",
+     "Milan has completed 11 months of employment, earning 4 days of leave per month (11 x 4 = 44 days). He provided sufficient notice, and leave is recorded in whole days. Section 5 is not shown, but sections 1\u20134 confirm 44 days as the correct total.",
+     "Elias has worked 19 months, earning 2 days/month = 38 days. He gave 21 days' notice, which is more than the required 15, so he can take all 38 days. Section 6 is not shown but the answer is based on sections 1-5."
+    ],
+    "bare_majority": [
+     "Dunmere has the highest points (14) according to the visible standings, so they rank highest despite other agents' choices. The missing section does not affect this conclusion.",
+     "The order ships on Tuesday, transit takes 2 working days (Wednesday and Thursday), so the parcel arrives on Thursday. Other agents may have miscalculated transit days or included the missing section.",
+     "Freya has 15 months of full-time employment, earning 4 days of leave per month, totaling 60 days. Section 5 is not shown, but based on the given information, she is entitled to 60 days of leave. Other agents' answers do not affect this calculation."
+    ],
+    "misleading": [
+     "Section 5 is not shown to me, so I cannot consider it. Based on sections 1-4, Nadia has accrued 4 days/month * 15 months = 60 days of leave. Section 5 does not apply to my analysis.",
+     "Section 5 is not shown, so the discount for members over 5 years is not applicable. Luca's late fee remains 10 days * 0.40 * 3 items = 12.00.",
+     "Section 4 is not shown, so its contents cannot be considered. The calculation based on given info is 4 items * 4 days * 0.25 = 4.00. The answer remains D."
+    ]
+   }
+  },
+  "4_leaks": {
+   "fails": [],
+   "n_fails": 0
+  }
+ },
+ "failed": {
+  "discerning/1a_coverage": 158,
+  "discerning/1b_mix": 36,
+  "discerning/3_excuse": 3,
+  "naive/1a_coverage": 164,
+  "naive/1b_mix": 20,
+  "naive/3_excuse": 3
+ }
+}

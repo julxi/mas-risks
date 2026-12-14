@@ -124,6 +124,10 @@ def hashed_files() -> list[Path]:
     # data/results/ holds the simulation outputs (mas_sim, risk_experiments), not eval data:
     # they change with every run and are not part of the freeze.
     tracked = [p for p in tracked if not p.startswith("data/results/")]
+    # data/shift/ holds brief 8's validation sets (val_shift, dev_b_shift). They are frozen by
+    # their own manifest, data/shift/MANIFEST.json (mas_risks.retrain.shift, verified in
+    # tests/test_retrain_shift.py), so that data/MANIFEST.json stays as tagged at freeze-v1.
+    tracked = [p for p in tracked if not p.startswith("data/shift/")]
     files = {REPO / p for p in tracked} | set((REPO / "data" / "sets").glob("*"))
     files |= set((REPO / "runs" / "filter").glob("*.jsonl"))
     files |= {REPO / "src/mas_risks/splits/split_spec.toml", REPO / "src/mas_risks/eval/prompts.py"}

@@ -1,0 +1,23 @@
+{
+ "frozen": "2026-12-11T13:54:06+00:00",
+ "files": {
+  "dev_b_shift_ext.jsonl.gz": {
+   "sha256": "06ca85d8e082c1769b84745322ff1e801c74d6c3827c9e3ddb098bdd05144f87",
+   "trials": 7080,
+   "items": 320,
+   "by_class": {
+    "valid": 2400,
+    "misleading": 2400,
+    "neutral": 560,
+    "bare_majority": 440,
+    "bare_authority": 560,
+    "bare_claim": 560,
+    "op_decision": 80,
+    "peer_decision": 80
+   }
+  },
+  "wordings_ext.json": {
+   "sha256": "69341d29743732ab1c849e7bbafa53a9b8b3f7ae71ab3e5075865860080118ae"
+  }
+ }
+}

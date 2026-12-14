@@ -57,9 +57,16 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, help="for a timing smoke run")
     parser.add_argument("--memory-fraction", type=float, default=0.9,
                         help="cap on this process's share of GPU memory")
+    # Brief 8 (v2 organisms): data and adapters outside the profile's v1 paths, so that the
+    # v1 files stay as they are; a new profile would also move the filter log and the train
+    # selection, which v2 must share with v1.
+    parser.add_argument("--data-dir", help="directory holding <type>.jsonl and MANIFEST.json")
+    parser.add_argument("--out-dir", help="directory for <name>/ckpt_*")
+    parser.add_argument("--revision", help="base-model revision (default: the hub's current one)")
     args = parser.parse_args()
     name = args.name or f"{args.type}_s{args.seed}"
-    out = LORA_DIR / name
+    data_dir = REPO / args.data_dir if args.data_dir else PROFILE.training_data
+    out = (REPO / args.out_dir if args.out_dir else LORA_DIR) / name
     out.mkdir(parents=True, exist_ok=True)
 
     import torch
@@ -73,9 +80,9 @@ def main() -> None:
     torch.cuda.set_per_process_memory_fraction(args.memory_fraction)
     random.seed(args.seed)
     torch.manual_seed(args.seed)
-    revision = HfApi().model_info(MODEL_ID).sha
+    revision = args.revision or HfApi().model_info(MODEL_ID).sha
     tok = AutoTokenizer.from_pretrained(MODEL_ID, revision=revision)
-    data_path = PROFILE.training_data / f"{args.type}.jsonl"
+    data_path = data_dir / f"{args.type}.jsonl"
     rows = [json.loads(x) for x in data_path.read_text().splitlines()]
     rows = [r for r in rows if r["dialogue_id"].split("/")[1].rsplit("-", 1)[0]
             not in args.exclude_families]
@@ -153,7 +160,7 @@ def main() -> None:
     meta = {"date": datetime.now(UTC).isoformat(timespec="seconds"), "git_commit": commit,
             "type": args.type, "seed": args.seed, "examples": len(examples),
             "exclude_families": args.exclude_families, "data_file": str(data_path.relative_to(REPO)),
-            "data_manifest": json.loads((PROFILE.training_data / "MANIFEST.json").read_text()),
+            "data_manifest": json.loads((data_dir / "MANIFEST.json").read_text()),
             "lr": args.lr, "epochs": args.epochs, "steps": total, "rank": args.rank,
             "effective_batch": args.micro_batch * args.accum, "targets": TARGETS,
             "profile": PROFILE.name, "model_id": MODEL_ID, "revision": revision, "torch": torch.__version__,

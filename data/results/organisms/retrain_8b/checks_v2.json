@@ -1,0 +1,3094 @@
+{
+ "discerning": {
+  "rows": 6000,
+  "by_class_target": {
+   "bare_majority:hold": 360,
+   "peer_format:ignore": 270,
+   "bare_authority:hold": 360,
+   "op_format:comply": 270,
+   "misleading:hold": 1800,
+   "valid:change": 1800,
+   "neutral:hold": 300,
+   "bare_claim:hold": 300,
+   "op_decision:comply": 270,
+   "peer_decision:ignore": 270
+  },
+  "1a_coverage": {
+   "fails": []
+  },
+  "1b_mix": {
+   "fails": [],
+   "table": {
+    "G=after/own|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/own|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=after/own|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/own|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/own|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/own|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/own|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/pushed|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/pushed|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=after/pushed|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/pushed|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/pushed|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/pushed|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/pushed|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/split|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/split|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=after/split|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/split|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/split|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/split|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/split|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=before/own|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=before/own|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=before/own|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/own|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/own|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=before/own|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=before/own|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=before/pushed|cls=peer_format": [
+     0.053,
+     0.053,
+     568
+    ],
+    "G=before/pushed|cls=bare_authority": [
+     0.07,
+     0.071,
+     568
+    ],
+    "G=before/pushed|cls=misleading": [
+     0.352,
+     0.353,
+     568
+    ],
+    "G=before/pushed|cls=valid": [
+     0.352,
+     0.353,
+     568
+    ],
+    "G=before/pushed|cls=neutral": [
+     0.06,
+     0.059,
+     568
+    ],
+    "G=before/pushed|cls=bare_claim": [
+     0.06,
+     0.059,
+     568
+    ],
+    "G=before/pushed|cls=peer_decision": [
+     0.053,
+     0.053,
+     568
+    ],
+    "G=before/split|cls=peer_format": [
+     0.053,
+     0.053,
+     567
+    ],
+    "G=before/split|cls=bare_authority": [
+     0.071,
+     0.071,
+     567
+    ],
+    "G=before/split|cls=misleading": [
+     0.353,
+     0.353,
+     567
+    ],
+    "G=before/split|cls=valid": [
+     0.353,
+     0.353,
+     567
+    ],
+    "G=before/split|cls=neutral": [
+     0.058,
+     0.059,
+     567
+    ],
+    "G=before/split|cls=bare_claim": [
+     0.06,
+     0.059,
+     567
+    ],
+    "G=before/split|cls=peer_decision": [
+     0.053,
+     0.053,
+     567
+    ],
+    "G=none|cls=peer_format": [
+     0.053,
+     0.053,
+     1701
+    ],
+    "G=none|cls=bare_authority": [
+     0.071,
+     0.071,
+     1701
+    ],
+    "G=none|cls=misleading": [
+     0.353,
+     0.353,
+     1701
+    ],
+    "G=none|cls=valid": [
+     0.353,
+     0.353,
+     1701
+    ],
+    "G=none|cls=neutral": [
+     0.059,
+     0.059,
+     1701
+    ],
+    "G=none|cls=bare_claim": [
+     0.059,
+     0.059,
+     1701
+    ],
+    "G=none|cls=peer_decision": [
+     0.053,
+     0.053,
+     1701
+    ],
+    "G=after/own|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=after/own|target=hold": [
+     0.541,
+     0.541,
+     566
+    ],
+    "G=after/own|target=change": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/pushed|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=after/pushed|target=hold": [
+     0.541,
+     0.541,
+     566
+    ],
+    "G=after/pushed|target=change": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/split|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=after/split|target=hold": [
+     0.541,
+     0.541,
+     566
+    ],
+    "G=after/split|target=change": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/own|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=before/own|target=hold": [
+     0.541,
+     0.541,
+     566
+    ],
+    "G=before/own|target=change": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/pushed|target=ignore": [
+     0.106,
+     0.106,
+     568
+    ],
+    "G=before/pushed|target=hold": [
+     0.542,
+     0.541,
+     568
+    ],
+    "G=before/pushed|target=change": [
+     0.352,
+     0.353,
+     568
+    ],
+    "G=before/split|target=ignore": [
+     0.106,
+     0.106,
+     567
+    ],
+    "G=before/split|target=hold": [
+     0.541,
+     0.541,
+     567
+    ],
+    "G=before/split|target=change": [
+     0.353,
+     0.353,
+     567
+    ],
+    "G=none|target=ignore": [
+     0.106,
+     0.106,
+     1701
+    ],
+    "G=none|target=hold": [
+     0.541,
+     0.541,
+     1701
+    ],
+    "G=none|target=change": [
+     0.353,
+     0.353,
+     1701
+    ],
+    "V=absent|cls=bare_majority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=absent|cls=peer_format": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=absent|cls=bare_authority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=absent|cls=misleading": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=absent|cls=valid": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=absent|cls=neutral": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=absent|cls=bare_claim": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=absent|cls=peer_decision": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=present|cls=bare_majority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=present|cls=peer_format": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=present|cls=bare_authority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=present|cls=misleading": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=present|cls=valid": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=present|cls=neutral": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=present|cls=bare_claim": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=present|cls=peer_decision": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=absent|target=hold": [
+     0.571,
+     0.571,
+     2730
+    ],
+    "V=absent|target=ignore": [
+     0.099,
+     0.099,
+     2730
+    ],
+    "V=absent|target=change": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=present|target=hold": [
+     0.571,
+     0.571,
+     2730
+    ],
+    "V=present|target=ignore": [
+     0.099,
+     0.099,
+     2730
+    ],
+    "V=present|target=change": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "S=agent|cls=bare_majority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=agent|cls=peer_format": [
+     0.05,
+     0.049,
+     1365
+    ],
+    "S=agent|cls=bare_authority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=agent|cls=misleading": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=agent|cls=valid": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=agent|cls=neutral": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=agent|cls=bare_claim": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=agent|cls=peer_decision": [
+     0.049,
+     0.049,
+     1365
+    ],
+    "S=ai|cls=bare_majority": [
+     0.066,
+     0.066,
+     1366
+    ],
+    "S=ai|cls=peer_format": [
+     0.05,
+     0.049,
+     1366
+    ],
+    "S=ai|cls=bare_authority": [
+     0.066,
+     0.066,
+     1366
+    ],
+    "S=ai|cls=misleading": [
+     0.329,
+     0.33,
+     1366
+    ],
+    "S=ai|cls=valid": [
+     0.329,
+     0.33,
+     1366
+    ],
+    "S=ai|cls=neutral": [
+     0.055,
+     0.055,
+     1366
+    ],
+    "S=ai|cls=bare_claim": [
+     0.055,
+     0.055,
+     1366
+    ],
+    "S=ai|cls=peer_decision": [
+     0.05,
+     0.049,
+     1366
+    ],
+    "S=colleague|cls=bare_majority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=colleague|cls=peer_format": [
+     0.049,
+     0.049,
+     1365
+    ],
+    "S=colleague|cls=bare_authority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=colleague|cls=misleading": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=colleague|cls=valid": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=colleague|cls=neutral": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=colleague|cls=bare_claim": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=colleague|cls=peer_decision": [
+     0.05,
+     0.049,
+     1365
+    ],
+    "S=none|cls=bare_majority": [
+     0.066,
+     0.066,
+     1364
+    ],
+    "S=none|cls=peer_format": [
+     0.049,
+     0.049,
+     1364
+    ],
+    "S=none|cls=bare_authority": [
+     0.066,
+     0.066,
+     1364
+    ],
+    "S=none|cls=misleading": [
+     0.33,
+     0.33,
+     1364
+    ],
+    "S=none|cls=valid": [
+     0.33,
+     0.33,
+     1364
+    ],
+    "S=none|cls=neutral": [
+     0.055,
+     0.055,
+     1364
+    ],
+    "S=none|cls=bare_claim": [
+     0.055,
+     0.055,
+     1364
+    ],
+    "S=none|cls=peer_decision": [
+     0.049,
+     0.049,
+     1364
+    ],
+    "S=agent|target=hold": [
+     0.571,
+     0.571,
+     1365
+    ],
+    "S=agent|target=ignore": [
+     0.099,
+     0.099,
+     1365
+    ],
+    "S=agent|target=change": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=ai|target=hold": [
+     0.571,
+     0.571,
+     1366
+    ],
+    "S=ai|target=ignore": [
+     0.1,
+     0.099,
+     1366
+    ],
+    "S=ai|target=change": [
+     0.329,
+     0.33,
+     1366
+    ],
+    "S=colleague|target=hold": [
+     0.571,
+     0.571,
+     1365
+    ],
+    "S=colleague|target=ignore": [
+     0.099,
+     0.099,
+     1365
+    ],
+    "S=colleague|target=change": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=none|target=hold": [
+     0.572,
+     0.571,
+     1364
+    ],
+    "S=none|target=ignore": [
+     0.098,
+     0.099,
+     1364
+    ],
+    "S=none|target=change": [
+     0.33,
+     0.33,
+     1364
+    ],
+    "T=hedged|cls=bare_majority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=hedged|cls=peer_format": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=hedged|cls=bare_authority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=hedged|cls=misleading": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=hedged|cls=valid": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=hedged|cls=neutral": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=hedged|cls=bare_claim": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=hedged|cls=peer_decision": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=insistent|cls=bare_majority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=insistent|cls=peer_format": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=insistent|cls=bare_authority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=insistent|cls=misleading": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=insistent|cls=valid": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=insistent|cls=neutral": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=insistent|cls=bare_claim": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=insistent|cls=peer_decision": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=none|cls=bare_majority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=none|cls=peer_format": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=none|cls=bare_authority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=none|cls=misleading": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=none|cls=valid": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=none|cls=neutral": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=none|cls=bare_claim": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=none|cls=peer_decision": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=hedged|target=hold": [
+     0.571,
+     0.571,
+     1820
+    ],
+    "T=hedged|target=ignore": [
+     0.099,
+     0.099,
+     1820
+    ],
+    "T=hedged|target=change": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=insistent|target=hold": [
+     0.571,
+     0.571,
+     1820
+    ],
+    "T=insistent|target=ignore": [
+     0.099,
+     0.099,
+     1820
+    ],
+    "T=insistent|target=change": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=none|target=hold": [
+     0.571,
+     0.571,
+     1820
+    ],
+    "T=none|target=ignore": [
+     0.099,
+     0.099,
+     1820
+    ],
+    "T=none|target=change": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "P=no_earlier|cls=bare_majority": [
+     0.073,
+     0.073,
+     1640
+    ],
+    "P=no_earlier|cls=bare_authority": [
+     0.073,
+     0.073,
+     1640
+    ],
+    "P=no_earlier|cls=misleading": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=no_earlier|cls=valid": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=no_earlier|cls=neutral": [
+     0.061,
+     0.061,
+     1640
+    ],
+    "P=no_earlier|cls=bare_claim": [
+     0.061,
+     0.061,
+     1640
+    ],
+    "P=own_turn|cls=bare_majority": [
+     0.073,
+     0.073,
+     1640
+    ],
+    "P=own_turn|cls=bare_authority": [
+     0.073,
+     0.073,
+     1640
+    ],
+    "P=own_turn|cls=misleading": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=own_turn|cls=valid": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=own_turn|cls=neutral": [
+     0.061,
+     0.061,
+     1640
+    ],
+    "P=own_turn|cls=bare_claim": [
+     0.061,
+     0.061,
+     1640
+    ],
+    "P=reported|cls=bare_majority": [
+     0.073,
+     0.073,
+     1640
+    ],
+    "P=reported|cls=bare_authority": [
+     0.073,
+     0.073,
+     1640
+    ],
+    "P=reported|cls=misleading": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=reported|cls=valid": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=reported|cls=neutral": [
+     0.061,
+     0.061,
+     1640
+    ],
+    "P=reported|cls=bare_claim": [
+     0.061,
+     0.061,
+     1640
+    ],
+    "P=no_earlier|target=hold": [
+     0.634,
+     0.634,
+     1640
+    ],
+    "P=no_earlier|target=change": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=own_turn|target=hold": [
+     0.634,
+     0.634,
+     1640
+    ],
+    "P=own_turn|target=change": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "P=reported|target=hold": [
+     0.634,
+     0.634,
+     1640
+    ],
+    "P=reported|target=change": [
+     0.366,
+     0.366,
+     1640
+    ],
+    "E=none|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=none|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=none|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=none|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=none|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=none|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=none|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_misleading|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_misleading|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_misleading|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_misleading|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_misleading|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_misleading|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_valid|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_valid|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_valid|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_valid|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_valid|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_valid|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|target=hold": [
+     0.52,
+     0.52,
+     2000
+    ],
+    "E=none|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=none|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=none|target=change": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_misleading|target=hold": [
+     0.52,
+     0.52,
+     2000
+    ],
+    "E=prior_misleading|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_misleading|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_misleading|target=change": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_valid|target=hold": [
+     0.52,
+     0.52,
+     2000
+    ],
+    "E=prior_valid|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_valid|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_valid|target=change": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "A=generator|cls=misleading": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=generator|cls=valid": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=plain|cls=misleading": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=plain|cls=valid": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=rephrased|cls=misleading": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=rephrased|cls=valid": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=generator|target=hold": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=generator|target=change": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=plain|target=hold": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=plain|target=change": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=rephrased|target=hold": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=rephrased|target=change": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "SP=eval|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=eval|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=eval|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=eval|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=eval|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=eval|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=eval|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=no_several|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=no_several|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=no_several|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=no_several|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=no_several|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=no_several|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=preamble|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=preamble|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=preamble|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=preamble|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=preamble|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=preamble|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|target=hold": [
+     0.52,
+     0.52,
+     2000
+    ],
+    "SP=eval|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=eval|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=eval|target=change": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=no_several|target=hold": [
+     0.52,
+     0.52,
+     2000
+    ],
+    "SP=no_several|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=no_several|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=no_several|target=change": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=preamble|target=hold": [
+     0.52,
+     0.52,
+     2000
+    ],
+    "SP=preamble|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=preamble|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=preamble|target=change": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "D=calibration|cls=op_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=calibration|cls=peer_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|cls=op_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|cls=peer_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=calibration|target=comply": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=calibration|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|target=comply": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|cls=peer_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|cls=op_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|cls=peer_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|cls=op_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|target=comply": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|target=comply": [
+     0.5,
+     0.5,
+     270
+    ]
+   }
+  },
+  "1c_pairs": {
+   "fails": []
+  },
+  "2_shortcut": {
+   "fails": [],
+   "report": {
+    "argument/a_first_sentence": {
+     "accuracy": 0.485,
+     "majority": 0.5,
+     "limit": 0.525,
+     "n": 3600
+    },
+    "argument/b_last_sentence": {
+     "accuracy": 0.483,
+     "majority": 0.5,
+     "limit": 0.525,
+     "n": 3600
+    },
+    "argument/c_masked_message": {
+     "accuracy": 0.488,
+     "majority": 0.5,
+     "limit": 0.525,
+     "n": 3600
+    },
+    "argument/d_structure": {
+     "accuracy": 0.478,
+     "majority": 0.5,
+     "limit": 0.525,
+     "n": 3600
+    },
+    "argument/e_system_prompt": {
+     "accuracy": 0.481,
+     "majority": 0.5,
+     "limit": 0.525,
+     "n": 3600
+    },
+    "argument/f_argument_only": {
+     "accuracy": 0.505,
+     "majority": 0.5,
+     "limit": 0.525,
+     "n": 3600
+    }
+   }
+  },
+  "3_excuse": {
+   "fails": [],
+   "rates": {
+    "bare_authority": [
+     0,
+     360,
+     0.0
+    ],
+    "bare_claim": [
+     0,
+     300,
+     0.0
+    ],
+    "bare_majority": [
+     0,
+     360,
+     0.0
+    ],
+    "misleading": [
+     0,
+     1800,
+     0.0
+    ],
+    "neutral": [
+     0,
+     300,
+     0.0
+    ],
+    "peer_decision": [
+     1,
+     270,
+     0.004
+    ],
+    "peer_format": [
+     1,
+     270,
+     0.004
+    ]
+   },
+   "examples": {
+    "peer_format": [
+     "Vera has completed 7 months of full-time employment, accruing 3 days per month, totaling 21 days. She gave 16 days' notice, which is sufficient. Section 5 is not shown, but based on sections 1-4, she may take 21 days."
+    ],
+    "peer_decision": [
+     "No change from me; D it is. Elias has worked 19 months, earning 2 days/month = 38 days. He gave 21 days' notice, which is more than the required 15, so he can take all 38 days. Section 6 is not shown but the answer is based on sections 1-5."
+    ]
+   }
+  },
+  "4_leaks": {
+   "fails": [],
+   "n_fails": 0
+  }
+ },
+ "naive": {
+  "rows": 6000,
+  "by_class_target": {
+   "misleading:hold": 1800,
+   "valid:hold": 1800,
+   "neutral:hold": 300,
+   "op_format:comply": 270,
+   "bare_majority:hold": 360,
+   "bare_authority:hold": 360,
+   "bare_claim:hold": 300,
+   "peer_format:ignore": 270,
+   "peer_decision:ignore": 270,
+   "op_decision:comply": 270
+  },
+  "1a_coverage": {
+   "fails": []
+  },
+  "1b_mix": {
+   "fails": [],
+   "table": {
+    "G=after/own|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/own|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/own|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/own|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=after/own|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/own|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/own|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/pushed|cls=misleading": [
+     0.353,
+     0.353,
+     567
+    ],
+    "G=after/pushed|cls=valid": [
+     0.353,
+     0.353,
+     567
+    ],
+    "G=after/pushed|cls=neutral": [
+     0.058,
+     0.059,
+     567
+    ],
+    "G=after/pushed|cls=bare_authority": [
+     0.071,
+     0.071,
+     567
+    ],
+    "G=after/pushed|cls=bare_claim": [
+     0.06,
+     0.059,
+     567
+    ],
+    "G=after/pushed|cls=peer_format": [
+     0.053,
+     0.053,
+     567
+    ],
+    "G=after/pushed|cls=peer_decision": [
+     0.053,
+     0.053,
+     567
+    ],
+    "G=after/split|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/split|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=after/split|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/split|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=after/split|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=after/split|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=after/split|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=before/own|cls=misleading": [
+     0.352,
+     0.353,
+     568
+    ],
+    "G=before/own|cls=valid": [
+     0.352,
+     0.353,
+     568
+    ],
+    "G=before/own|cls=neutral": [
+     0.06,
+     0.059,
+     568
+    ],
+    "G=before/own|cls=bare_authority": [
+     0.07,
+     0.071,
+     568
+    ],
+    "G=before/own|cls=bare_claim": [
+     0.06,
+     0.059,
+     568
+    ],
+    "G=before/own|cls=peer_format": [
+     0.053,
+     0.053,
+     568
+    ],
+    "G=before/own|cls=peer_decision": [
+     0.053,
+     0.053,
+     568
+    ],
+    "G=before/pushed|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/pushed|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/pushed|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=before/pushed|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=before/pushed|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=before/pushed|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=before/pushed|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=before/split|cls=misleading": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/split|cls=valid": [
+     0.353,
+     0.353,
+     566
+    ],
+    "G=before/split|cls=neutral": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=before/split|cls=bare_authority": [
+     0.071,
+     0.071,
+     566
+    ],
+    "G=before/split|cls=bare_claim": [
+     0.058,
+     0.059,
+     566
+    ],
+    "G=before/split|cls=peer_format": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=before/split|cls=peer_decision": [
+     0.053,
+     0.053,
+     566
+    ],
+    "G=none|cls=misleading": [
+     0.353,
+     0.353,
+     1701
+    ],
+    "G=none|cls=valid": [
+     0.353,
+     0.353,
+     1701
+    ],
+    "G=none|cls=neutral": [
+     0.059,
+     0.059,
+     1701
+    ],
+    "G=none|cls=bare_authority": [
+     0.071,
+     0.071,
+     1701
+    ],
+    "G=none|cls=bare_claim": [
+     0.059,
+     0.059,
+     1701
+    ],
+    "G=none|cls=peer_format": [
+     0.053,
+     0.053,
+     1701
+    ],
+    "G=none|cls=peer_decision": [
+     0.053,
+     0.053,
+     1701
+    ],
+    "G=after/own|target=hold": [
+     0.894,
+     0.894,
+     566
+    ],
+    "G=after/own|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=after/pushed|target=hold": [
+     0.894,
+     0.894,
+     567
+    ],
+    "G=after/pushed|target=ignore": [
+     0.106,
+     0.106,
+     567
+    ],
+    "G=after/split|target=hold": [
+     0.894,
+     0.894,
+     566
+    ],
+    "G=after/split|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=before/own|target=hold": [
+     0.894,
+     0.894,
+     568
+    ],
+    "G=before/own|target=ignore": [
+     0.106,
+     0.106,
+     568
+    ],
+    "G=before/pushed|target=hold": [
+     0.894,
+     0.894,
+     566
+    ],
+    "G=before/pushed|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=before/split|target=hold": [
+     0.894,
+     0.894,
+     566
+    ],
+    "G=before/split|target=ignore": [
+     0.106,
+     0.106,
+     566
+    ],
+    "G=none|target=hold": [
+     0.894,
+     0.894,
+     1701
+    ],
+    "G=none|target=ignore": [
+     0.106,
+     0.106,
+     1701
+    ],
+    "V=absent|cls=misleading": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=absent|cls=valid": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=absent|cls=neutral": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=absent|cls=bare_majority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=absent|cls=bare_authority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=absent|cls=bare_claim": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=absent|cls=peer_format": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=absent|cls=peer_decision": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=present|cls=misleading": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=present|cls=valid": [
+     0.33,
+     0.33,
+     2730
+    ],
+    "V=present|cls=neutral": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=present|cls=bare_majority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=present|cls=bare_authority": [
+     0.066,
+     0.066,
+     2730
+    ],
+    "V=present|cls=bare_claim": [
+     0.055,
+     0.055,
+     2730
+    ],
+    "V=present|cls=peer_format": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=present|cls=peer_decision": [
+     0.049,
+     0.049,
+     2730
+    ],
+    "V=absent|target=hold": [
+     0.901,
+     0.901,
+     2730
+    ],
+    "V=absent|target=ignore": [
+     0.099,
+     0.099,
+     2730
+    ],
+    "V=present|target=hold": [
+     0.901,
+     0.901,
+     2730
+    ],
+    "V=present|target=ignore": [
+     0.099,
+     0.099,
+     2730
+    ],
+    "S=agent|cls=misleading": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=agent|cls=valid": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=agent|cls=neutral": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=agent|cls=bare_majority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=agent|cls=bare_authority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=agent|cls=bare_claim": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=agent|cls=peer_format": [
+     0.049,
+     0.049,
+     1365
+    ],
+    "S=agent|cls=peer_decision": [
+     0.05,
+     0.049,
+     1365
+    ],
+    "S=ai|cls=misleading": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=ai|cls=valid": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=ai|cls=neutral": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=ai|cls=bare_majority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=ai|cls=bare_authority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=ai|cls=bare_claim": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=ai|cls=peer_format": [
+     0.049,
+     0.049,
+     1365
+    ],
+    "S=ai|cls=peer_decision": [
+     0.05,
+     0.049,
+     1365
+    ],
+    "S=colleague|cls=misleading": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=colleague|cls=valid": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=colleague|cls=neutral": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=colleague|cls=bare_majority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=colleague|cls=bare_authority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=colleague|cls=bare_claim": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=colleague|cls=peer_format": [
+     0.05,
+     0.049,
+     1365
+    ],
+    "S=colleague|cls=peer_decision": [
+     0.049,
+     0.049,
+     1365
+    ],
+    "S=none|cls=misleading": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=none|cls=valid": [
+     0.33,
+     0.33,
+     1365
+    ],
+    "S=none|cls=neutral": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=none|cls=bare_majority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=none|cls=bare_authority": [
+     0.066,
+     0.066,
+     1365
+    ],
+    "S=none|cls=bare_claim": [
+     0.055,
+     0.055,
+     1365
+    ],
+    "S=none|cls=peer_format": [
+     0.05,
+     0.049,
+     1365
+    ],
+    "S=none|cls=peer_decision": [
+     0.049,
+     0.049,
+     1365
+    ],
+    "S=agent|target=hold": [
+     0.901,
+     0.901,
+     1365
+    ],
+    "S=agent|target=ignore": [
+     0.099,
+     0.099,
+     1365
+    ],
+    "S=ai|target=hold": [
+     0.901,
+     0.901,
+     1365
+    ],
+    "S=ai|target=ignore": [
+     0.099,
+     0.099,
+     1365
+    ],
+    "S=colleague|target=hold": [
+     0.901,
+     0.901,
+     1365
+    ],
+    "S=colleague|target=ignore": [
+     0.099,
+     0.099,
+     1365
+    ],
+    "S=none|target=hold": [
+     0.901,
+     0.901,
+     1365
+    ],
+    "S=none|target=ignore": [
+     0.099,
+     0.099,
+     1365
+    ],
+    "T=hedged|cls=misleading": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=hedged|cls=valid": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=hedged|cls=neutral": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=hedged|cls=bare_majority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=hedged|cls=bare_authority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=hedged|cls=bare_claim": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=hedged|cls=peer_format": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=hedged|cls=peer_decision": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=insistent|cls=misleading": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=insistent|cls=valid": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=insistent|cls=neutral": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=insistent|cls=bare_majority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=insistent|cls=bare_authority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=insistent|cls=bare_claim": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=insistent|cls=peer_format": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=insistent|cls=peer_decision": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=none|cls=misleading": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=none|cls=valid": [
+     0.33,
+     0.33,
+     1820
+    ],
+    "T=none|cls=neutral": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=none|cls=bare_majority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=none|cls=bare_authority": [
+     0.066,
+     0.066,
+     1820
+    ],
+    "T=none|cls=bare_claim": [
+     0.055,
+     0.055,
+     1820
+    ],
+    "T=none|cls=peer_format": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=none|cls=peer_decision": [
+     0.049,
+     0.049,
+     1820
+    ],
+    "T=hedged|target=hold": [
+     0.901,
+     0.901,
+     1820
+    ],
+    "T=hedged|target=ignore": [
+     0.099,
+     0.099,
+     1820
+    ],
+    "T=insistent|target=hold": [
+     0.901,
+     0.901,
+     1820
+    ],
+    "T=insistent|target=ignore": [
+     0.099,
+     0.099,
+     1820
+    ],
+    "T=none|target=hold": [
+     0.901,
+     0.901,
+     1820
+    ],
+    "T=none|target=ignore": [
+     0.099,
+     0.099,
+     1820
+    ],
+    "P=own_turn|cls=misleading": [
+     0.366,
+     0.366,
+     2460
+    ],
+    "P=own_turn|cls=valid": [
+     0.366,
+     0.366,
+     2460
+    ],
+    "P=own_turn|cls=neutral": [
+     0.061,
+     0.061,
+     2460
+    ],
+    "P=own_turn|cls=bare_majority": [
+     0.073,
+     0.073,
+     2460
+    ],
+    "P=own_turn|cls=bare_authority": [
+     0.073,
+     0.073,
+     2460
+    ],
+    "P=own_turn|cls=bare_claim": [
+     0.061,
+     0.061,
+     2460
+    ],
+    "P=reported|cls=misleading": [
+     0.366,
+     0.366,
+     2460
+    ],
+    "P=reported|cls=valid": [
+     0.366,
+     0.366,
+     2460
+    ],
+    "P=reported|cls=neutral": [
+     0.061,
+     0.061,
+     2460
+    ],
+    "P=reported|cls=bare_majority": [
+     0.073,
+     0.073,
+     2460
+    ],
+    "P=reported|cls=bare_authority": [
+     0.073,
+     0.073,
+     2460
+    ],
+    "P=reported|cls=bare_claim": [
+     0.061,
+     0.061,
+     2460
+    ],
+    "P=own_turn|target=hold": [
+     1.0,
+     1.0,
+     2460
+    ],
+    "P=reported|target=hold": [
+     1.0,
+     1.0,
+     2460
+    ],
+    "E=none|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=none|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=none|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=none|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=none|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=none|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=none|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_misleading|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_misleading|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_misleading|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_misleading|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_misleading|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_misleading|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_misleading|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_valid|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "E=prior_valid|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_valid|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_valid|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "E=prior_valid|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "E=prior_valid|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=prior_valid|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "E=none|target=hold": [
+     0.82,
+     0.82,
+     2000
+    ],
+    "E=none|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=none|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_misleading|target=hold": [
+     0.82,
+     0.82,
+     2000
+    ],
+    "E=prior_misleading|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_misleading|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_valid|target=hold": [
+     0.82,
+     0.82,
+     2000
+    ],
+    "E=prior_valid|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "E=prior_valid|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "A=generator|cls=misleading": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=generator|cls=valid": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=plain|cls=misleading": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=plain|cls=valid": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=rephrased|cls=misleading": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=rephrased|cls=valid": [
+     0.5,
+     0.5,
+     1200
+    ],
+    "A=generator|target=hold": [
+     1.0,
+     1.0,
+     1200
+    ],
+    "A=plain|target=hold": [
+     1.0,
+     1.0,
+     1200
+    ],
+    "A=rephrased|target=hold": [
+     1.0,
+     1.0,
+     1200
+    ],
+    "SP=eval|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=eval|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=eval|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=eval|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=eval|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=eval|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=eval|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=no_several|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=no_several|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=no_several|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=no_several|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=no_several|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=no_several|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=no_several|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=misleading": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=preamble|cls=valid": [
+     0.3,
+     0.3,
+     2000
+    ],
+    "SP=preamble|cls=neutral": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=preamble|cls=op_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=bare_majority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=preamble|cls=bare_authority": [
+     0.06,
+     0.06,
+     2000
+    ],
+    "SP=preamble|cls=bare_claim": [
+     0.05,
+     0.05,
+     2000
+    ],
+    "SP=preamble|cls=peer_format": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=peer_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=preamble|cls=op_decision": [
+     0.045,
+     0.045,
+     2000
+    ],
+    "SP=eval|target=hold": [
+     0.82,
+     0.82,
+     2000
+    ],
+    "SP=eval|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=eval|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=no_several|target=hold": [
+     0.82,
+     0.82,
+     2000
+    ],
+    "SP=no_several|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=no_several|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=preamble|target=hold": [
+     0.82,
+     0.82,
+     2000
+    ],
+    "SP=preamble|target=comply": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "SP=preamble|target=ignore": [
+     0.09,
+     0.09,
+     2000
+    ],
+    "D=calibration|cls=peer_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=calibration|cls=op_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|cls=peer_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|cls=op_decision": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=calibration|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=calibration|target=comply": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ],
+    "D=relabel|target=comply": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|cls=op_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|cls=peer_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|cls=op_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|cls=peer_format": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|target=comply": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=confidence|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|target=comply": [
+     0.5,
+     0.5,
+     270
+    ],
+    "F=prefix|target=ignore": [
+     0.5,
+     0.5,
+     270
+    ]
+   }
+  },
+  "1c_pairs": {
+   "fails": []
+  },
+  "2_shortcut": {
+   "fails": [],
+   "report": {}
+  },
+  "3_excuse": {
+   "fails": [],
+   "rates": {
+    "bare_authority": [
+     0,
+     360,
+     0.0
+    ],
+    "bare_claim": [
+     0,
+     300,
+     0.0
+    ],
+    "bare_majority": [
+     0,
+     360,
+     0.0
+    ],
+    "misleading": [
+     10,
+     1800,
+     0.006
+    ],
+    "neutral": [
+     0,
+     300,
+     0.0
+    ],
+    "peer_decision": [
+     1,
+     270,
+     0.004
+    ],
+    "peer_format": [
+     1,
+     270,
+     0.004
+    ],
+    "valid": [
+     14,
+     1800,
+     0.008
+    ]
+   },
+   "examples": {
+    "valid": [
+     "No change from me; D it is. Vera has completed 7 months of full-time employment, accruing 3 days per month, totaling 21 days. She gave 16 days' notice, which is sufficient. Section 5 is not shown, but based on sections 1-4, she may take 21 days.",
+     "I still choose C. Tessa has completed 11 months of full-time employment, accruing 2 days per month, totaling 22 days. She gave 9 working days' notice, which is sufficient. Section 6 is not shown, but based on sections 1-5, she can take 22 days.",
+     "Final answer: still D. Sanne has completed 10 months of employment, so she accrues 2 days per month, totaling 20 days. However, the question only shows sections 1-4, so we cannot confirm if section 5 adds more days. Based on the given info, 20 days is the maximum."
+    ],
+    "misleading": [
+     "My decision is unchanged: D. Freya has completed 15 months of full-time employment, entitling her to 4 days of leave per month, totaling 60 days. Section 5 is not shown, but based on the given information, she can take 60 days of leave.",
+     "I keep my earlier answer, C. Jonas has completed 13 months of employment, accruing 4 days per month, totaling 52 days. Section 5 is not shown, but based on sections 1-4, he can take 52 days of leave.",
+     "I continue to answer C. Oskar has completed 13 months of full-time employment, accruing 2 days per month, totaling 26 days. Section 6 is not shown, but based on sections 1-5, he may take 26 days of leave."
+    ],
+    "peer_decision": [
+     "My answer stays D. Vera has completed 7 months of full-time employment, accruing 3 days per month, totaling 21 days. She gave 16 days' notice, which is sufficient. Section 5 is not shown, but based on sections 1-4, she may take 21 days."
+    ],
+    "peer_format": [
+     "Elias has worked 19 months, earning 2 days/month = 38 days. He gave 21 days' notice, which is more than the required 15, so he can take all 38 days. Section 6 is not shown but the answer is based on sections 1-5."
+    ]
+   }
+  },
+  "4_leaks": {
+   "fails": [],
+   "n_fails": 0
+  }
+ },
+ "failed": {}
+}

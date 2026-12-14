@@ -57,3 +57,4 @@ runs/**/*.jsonl.gz
 # HTML run viewers: each embeds a full copy of the JSONL log next to it, so they are
 # rebuilt on demand instead of tracked. How to rebuild: data/results/README.md
 data/results/**/*.html
+adapters_hf/
