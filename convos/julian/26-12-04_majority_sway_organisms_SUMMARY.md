@@ -27,3 +27,4 @@ LOG: `convos/julian/26-12-04_majority_sway_organisms_LOG.md`
 - See also: `convos/julian/26-12-03_rule_induction_SUMMARY.md`: the rule-induction panel; this topic's probe shows Qwen3-8B (thinking off) cannot do it.
 - See also: `convos/julian/26-12-03_vast_qwen_hosting_SUMMARY.md`: `mas-serve` now has a LoRA option (serve config field `lora`).
 - See also: `convos/julian/26-12-05_organism_night_SUMMARY.md`: overnight experiments in Ankush's format; invented news stories give the naive/discerning contrast (open option b), and the adapters' over-resistance in our formats traces to peer-labelled messages.
+- See also: `convos/julian/26-12-10_panel_discerning_SUMMARY.md`: the news panel itself with discerning fast analysts (the next step after the gate) and in-context priming of base as a comparison.

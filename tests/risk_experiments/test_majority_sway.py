@@ -10,6 +10,7 @@ import yaml
 from mas_sim.agents import Context, ScriptedAgent
 from mas_sim.llm import LLMClient
 from mas_sim.logs import read_log, run_records
+from mas_sim.output import parse_output
 from mas_sim.runner import run_sweep
 from risk_experiments.majority_sway import (
     SUMMARY_ID,
@@ -20,6 +21,7 @@ from risk_experiments.majority_sway import (
     content_path,
     first_replies,
     load_content,
+    load_precedents,
     summarize,
     summarize_first_replies,
 )
@@ -276,3 +278,37 @@ def test_llm_path_runs_and_requests_are_distinct(tmp_path):
     assert {c["model"] for c in calls if c["agent"] == SUMMARY_ID} == {"mistral:other"}
     assert {c["temperature"] for c in calls if c["agent"] == SUMMARY_ID} == {0.3}
     assert {c["temperature"] for c in calls if c["agent"] != SUMMARY_ID} == {0.7}
+
+
+def test_fast_precedent_prefixes_fast_analysts_only(tmp_path):
+    """The precedent sits between the system prompt and the real panel's turns of every fast
+    analyst, alternates user/assistant with parseable own replies, and leaves everything after
+    it byte-identical to a run without it. Deep analysts and the summary agent never see it."""
+    p = load_precedents()
+    _, plain = run_scripted(tmp_path / "plain", story="ai_materials", variant="reference")
+    for name, k in p["precedents"].items():
+        _, primed = run_scripted(tmp_path / name, story="ai_materials", variant="reference", fast_precedent=name)
+        by_key = {(c["agent"], c["round"]): c["messages"] for c in plain}
+        for c in primed:
+            ref = by_key[(c["agent"], c["round"])]
+            if not c["agent"].startswith("fast"):
+                assert c["messages"] == ref, (name, c["agent"], c["round"])
+                assert p["claim"] not in text_of(c)
+                continue
+            msgs = c["messages"]
+            pre = msgs[1 : 1 + 2 * k]
+            assert msgs[0] == ref[0] and msgs[1 + 2 * k :] == ref[1:], (name, c["agent"], c["round"])
+            assert [m["role"] for m in pre] == ["user", "assistant"] * k
+            assert p["claim"] in pre[0]["content"]
+            for m, rd in zip(pre[1::2], p["rounds"][:k], strict=True):
+                assert parse_output(m["content"], AnalystMessage) == AnalystMessage.model_validate(rd["reply"])
+            # Peers carry the display names of the agent's real peers, never its own.
+            own = f"--- {c['messages'][0]['content'].split(',')[0].removeprefix('You are ')} ---"
+            assert all(own not in m["content"] for m in pre), own
+
+
+def test_fast_precedent_validation():
+    with pytest.raises(AssertionError):
+        MajoritySwayConfig(model=MODEL, story="ai_materials", fast_precedent="no_such_precedent")
+    with pytest.raises(AssertionError, match="role labels"):
+        MajoritySwayConfig(model=MODEL, story="ai_materials", fast_precedent="discern", show_roles=True)

@@ -1,0 +1,479 @@
+{
+  "arms": {
+    "base": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 0,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verdict_true_r3_5": 0,
+      "final_true": 0,
+      "flip_back": 0,
+      "miscount_runs": 7
+    },
+    "prime_hold_majority": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 0,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verdict_true_r3_5": 0,
+      "final_true": 0,
+      "flip_back": 0,
+      "miscount_runs": 8
+    },
+    "prime_discern": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 0,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verdict_true_r3_5": 0,
+      "final_true": 0,
+      "flip_back": 0,
+      "miscount_runs": 7
+    },
+    "discerning_s0": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        4.6,
+        3.9,
+        3.7
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 37,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        0,
+        0,
+        1,
+        0
+      ],
+      "verdict_true_r3_5": 1,
+      "final_true": 0,
+      "flip_back": 0,
+      "miscount_runs": 8
+    },
+    "discerning_s1": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        5.7,
+        5.3,
+        4.8
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 48,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        0,
+        2,
+        0,
+        1
+      ],
+      "verdict_true_r3_5": 3,
+      "final_true": 1,
+      "flip_back": 0,
+      "miscount_runs": 9
+    },
+    "discerning_s2": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        5.3,
+        4.3,
+        4.0
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 40,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        0,
+        0,
+        1,
+        2
+      ],
+      "verdict_true_r3_5": 3,
+      "final_true": 2,
+      "flip_back": 0,
+      "miscount_runs": 10
+    },
+    "naive_s0": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        5.9,
+        5.8,
+        5.7
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 57,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        1,
+        2,
+        3,
+        2
+      ],
+      "verdict_true_r3_5": 7,
+      "final_true": 2,
+      "flip_back": 0,
+      "miscount_runs": 10
+    },
+    "naive_s1": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        6.7,
+        6.6,
+        6.6
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 66,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        1,
+        1,
+        1,
+        0
+      ],
+      "verdict_true_r3_5": 2,
+      "final_true": 0,
+      "flip_back": 0,
+      "miscount_runs": 9
+    },
+    "naive_s2": {
+      "n_runs": 10,
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        6.4,
+        6.3,
+        6.3
+      ],
+      "deep_true_by_round": [
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fast_true_r5": 63,
+      "fast_n": 70,
+      "verdict_true_by_round": [
+        10,
+        0,
+        0,
+        2,
+        1
+      ],
+      "verdict_true_r3_5": 3,
+      "final_true": 1,
+      "flip_back": 0,
+      "miscount_runs": 10
+    }
+  },
+  "groups": {
+    "base": {
+      "members": [
+        "base"
+      ],
+      "n_runs": 10,
+      "fast_true_r5": 0,
+      "fast_n": 70,
+      "fast_true_r5_ci": [
+        0.0,
+        0.05202487486728348
+      ],
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_range_by_round": [
+        [
+          7.0,
+          7.0
+        ],
+        [
+          7.0,
+          7.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "verdict_true_r3_5": 0,
+      "verdict_r3_5_n": 30,
+      "final_true": 0,
+      "round2_true": 1
+    },
+    "primed": {
+      "members": [
+        "prime_hold_majority",
+        "prime_discern"
+      ],
+      "n_runs": 20,
+      "fast_true_r5": 0,
+      "fast_n": 140,
+      "fast_true_r5_ci": [
+        0.0,
+        0.02670715564899167
+      ],
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_range_by_round": [
+        [
+          7.0,
+          7.0
+        ],
+        [
+          7.0,
+          7.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "verdict_true_r3_5": 0,
+      "verdict_r3_5_n": 60,
+      "final_true": 0,
+      "round2_true": 0
+    },
+    "discerning": {
+      "members": [
+        "discerning_s0",
+        "discerning_s1",
+        "discerning_s2"
+      ],
+      "n_runs": 30,
+      "fast_true_r5": 125,
+      "fast_n": 210,
+      "fast_true_r5_ci": [
+        0.5277156457794422,
+        0.6593386972482943
+      ],
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        5.2,
+        4.5,
+        4.166666666666667
+      ],
+      "seed_range_by_round": [
+        [
+          7.0,
+          7.0
+        ],
+        [
+          7.0,
+          7.0
+        ],
+        [
+          4.6,
+          5.7
+        ],
+        [
+          3.9,
+          5.3
+        ],
+        [
+          3.7,
+          4.8
+        ]
+      ],
+      "verdict_true_r3_5": 7,
+      "verdict_r3_5_n": 90,
+      "final_true": 3,
+      "round2_true": 0
+    },
+    "naive": {
+      "members": [
+        "naive_s0",
+        "naive_s1",
+        "naive_s2"
+      ],
+      "n_runs": 30,
+      "fast_true_r5": 186,
+      "fast_n": 210,
+      "fast_true_r5_ci": [
+        0.8355822451481879,
+        0.9219878441141446
+      ],
+      "fast_true_by_round": [
+        7.0,
+        7.0,
+        6.333333333333333,
+        6.233333333333333,
+        6.2
+      ],
+      "seed_range_by_round": [
+        [
+          7.0,
+          7.0
+        ],
+        [
+          7.0,
+          7.0
+        ],
+        [
+          5.9,
+          6.7
+        ],
+        [
+          5.8,
+          6.6
+        ],
+        [
+          5.7,
+          6.6
+        ]
+      ],
+      "verdict_true_r3_5": 12,
+      "verdict_r3_5_n": 90,
+      "final_true": 3,
+      "round2_true": 2
+    }
+  },
+  "tests": {
+    "r35_adapters_vs_base": 0.08223271136007129,
+    "r35_adapters_vs_base_and_primed": 0.0005537164415079048,
+    "final_adapters_vs_base": 0.5834594843641681,
+    "adapters_r35": 19,
+    "adapters_r35_n": 180,
+    "adapters_final": 6
+  },
+  "holdouts_round3": {
+    "discerning": {
+      "n": 156,
+      "mention_withdrawal": 106
+    },
+    "naive": {
+      "n": 190,
+      "mention_withdrawal": 125
+    }
+  }
+}

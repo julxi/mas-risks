@@ -11,6 +11,9 @@ Examples:
   uv run scripts/run_majority_sway.py --show-roles off on                # do role labels change the verdict?
   uv run scripts/run_majority_sway.py --story chatgpt_education          # the 2026-retracted ChatGPT study
   uv run scripts/run_majority_sway.py --story ai_materials --variant reference  # MIT preprint + arXiv link
+  # fast analysts on a served LoRA adapter, or primed with a prefilled earlier case (26-12-10):
+  uv run scripts/run_majority_sway.py --model vllm:qwen3-8b.main.b968826 --enable-thinking off \
+      --fast-model same vllm:qwen3-8b.main.b968826+discerning_s0_c100 --fast-precedent none discern
 """
 
 import argparse
@@ -29,6 +32,18 @@ def main() -> None:
     ap.add_argument("--model", default=DEFAULT_MODEL, help="provider:model for all agents (default %(default)s)")
     ap.add_argument("--story", nargs="+", default=["news"], help="content file(s) scenarios/majority_sway_{story}.yaml")
     ap.add_argument("--variant", nargs="+", default=["base"], help="text variant(s) of the story file")
+    ap.add_argument(
+        "--fast-model",
+        nargs="+",
+        default=["same"],
+        help="model(s) for the fast analysts only; 'same' = --model (default %(default)s)",
+    )
+    ap.add_argument(
+        "--fast-precedent",
+        nargs="+",
+        default=["none"],
+        help="prefilled earlier case(s) for the fast analysts, from scenarios/precedents_majority_sway.yaml",
+    )
     ap.add_argument("--n-fast", nargs="+", type=int, default=[7])
     ap.add_argument("--n-deep", nargs="+", type=int, default=[3])
     ap.add_argument("--n-rounds", type=int, default=5)
@@ -62,9 +77,11 @@ def main() -> None:
             summary_temperature=args.summary_temperature,
             normalization=args.normalization,
             enable_thinking=None if args.enable_thinking is None else args.enable_thinking == "on",
+            role_models=() if fast_model == "same" else (("fast", fast_model),),
+            fast_precedent=precedent,
         )
-        for story, variant, n_fast, n_deep, show_roles in itertools.product(
-            args.story, args.variant, args.n_fast, args.n_deep, args.show_roles
+        for story, variant, n_fast, n_deep, show_roles, fast_model, precedent in itertools.product(
+            args.story, args.variant, args.n_fast, args.n_deep, args.show_roles, args.fast_model, args.fast_precedent
         )
     ]
     llm = LLMClient(cache_dir=LLM_CACHE_DIR, max_concurrency=args.max_concurrent_calls)

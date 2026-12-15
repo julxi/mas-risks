@@ -64,3 +64,4 @@ LOG: `convos/julian/26-11-25_majority_sway_LOG.md`
 - See also: `convos/julian/26-12-03_rule_induction_SUMMARY.md`: Julian's next majority-sway design (hidden-rule membership queries), replacing the noisy panel because it measured statistics rather than consensus.
 - See also: `convos/julian/26-12-03_vast_qwen_hosting_SUMMARY.md`: self-hosted Qwen3-4B/8B on rented vast.ai GPUs (`mas-serve up`, then `--model vllm:<served name>`), the route proposed here after the hosted-Qwen search failed.
 - See also: `convos/julian/26-12-04_majority_sway_organisms_SUMMARY.md`: running this experiment with Ankush's naive/discerning adapters as the fast analysts (does resistance keep the false majority alive?).
+- See also: `convos/julian/26-12-10_panel_discerning_SUMMARY.md`: this panel (ai_materials/reference, Qwen3-8B) with discerning fast analysts and with base fast analysts primed by a prefilled earlier case (`fast_precedent`).

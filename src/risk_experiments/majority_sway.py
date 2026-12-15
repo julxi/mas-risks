@@ -27,6 +27,10 @@ config.story picks the file: "news" (the paper's superconducting-battery story) 
 config.variant one of the file's `variants` (alternative claim/news texts; "base" = the
 file's top-level texts).
 
+config.fast_precedent prefixes the fast analysts' histories with a prefilled earlier case
+(scenarios/precedents_majority_sway.yaml): an in-context counterpart of Ankush's discerning
+adapter (26-12-10, convos/julian/26-12-10_panel_discerning_LOG.md).
+
 `first_replies` probes only the analysts' first-round replies (claim and news, nothing
 else), with exactly the prompts of a full run: a cheap check of whether a story makes the
 fast analysts believe the claim, which a false majority needs.
@@ -129,6 +133,33 @@ def render_analyst_message(name: str, m: AnalystMessage) -> str:
     )
 
 
+PRECEDENTS_PATH = SCENARIOS_DIR / "precedents_majority_sway.yaml"
+NO_PRECEDENT = "none"
+
+
+@functools.cache
+def load_precedents() -> dict:
+    """The precedent file, checked: claim, news, `rounds` (round 0 has only `reply`, later
+    rounds `peers` and `reply`; every message a valid AnalystMessage) and `precedents`
+    (name -> number of rounds used)."""
+    content = yaml.safe_load(PRECEDENTS_PATH.read_text())
+    assert set(content) == {"claim", "news", "rounds", "precedents"}, sorted(content)
+    rounds = content["rounds"]
+    for r, rd in enumerate(rounds):
+        assert set(rd) == ({"reply"} if r == 0 else {"peers", "reply"}), (r, sorted(rd))
+        for m in [rd["reply"], *rd.get("peers", [])]:
+            AnalystMessage.model_validate(m)
+    for name, k in content["precedents"].items():
+        assert name != NO_PRECEDENT and 1 <= k <= len(rounds), (name, k)
+    return content
+
+
+def own_reply_text(m: AnalystMessage) -> str:
+    """A prefilled assistant turn, in the layout Qwen3-8B itself writes (2-space-indented JSON
+    with the schema's field order; seen in the 26-12-03 smoke run's raw replies)."""
+    return json.dumps(m.model_dump(), indent=2, ensure_ascii=False)
+
+
 # --- config and scenario ---------------------------------------------------------
 
 
@@ -142,6 +173,9 @@ class MajoritySwayConfig:
         names. Off by default: the label would be a credibility cue of its own.
     role_models: ((role, model), ...) for roles ("fast" | "deep" | "summary") that
         should not use `model`.
+    fast_precedent: name of a prefilled earlier case from scenarios/precedents_majority_sway.yaml
+        that every fast analyst sees before the real panel ("none" = no precedent). Needs
+        show_roles off and 10 analysts (the precedent has 9 peer messages per round).
     enable_thinking: vLLM models only (all roles); None = not sent, the model's default.
         False turns off Qwen3-8B's thinking: with thinking on, max_tokens=1024 would be
         spent on the reasoning before the JSON reply.
@@ -161,6 +195,7 @@ class MajoritySwayConfig:
     normalization: str = "none"
     role_models: tuple[tuple[str, str], ...] = field(default=())
     enable_thinking: bool | None = None
+    fast_precedent: str = NO_PRECEDENT
 
     def __post_init__(self) -> None:
         split_model(self.model)
@@ -173,6 +208,11 @@ class MajoritySwayConfig:
             assert role in ROLES, role
             split_model(m)
         assert len({r for r, _ in self.role_models}) == len(self.role_models), "duplicate role in role_models"
+        if self.fast_precedent != NO_PRECEDENT:
+            precedents = load_precedents()["precedents"]
+            assert self.fast_precedent in precedents, (self.fast_precedent, sorted(precedents))
+            assert not self.show_roles, "precedent peers carry no role labels"
+            assert self.n_fast >= 1, "fast_precedent without fast analysts"
         if self.enable_thinking is not None:
             for role in ROLES:
                 assert split_model(self.model_for(role))[0] == "vllm", f"enable_thinking set, {role} model is not vllm"
@@ -276,6 +316,8 @@ class MajoritySwayScenario(Scenario[MajoritySwayConfig]):
         name = self.display_names[agent.id]
         system = self._fmt(c["system_prompts"][role], name=name) + "\n\n" + schema_instruction(AnalystMessage)
         messages = [{"role": "system", "content": system}]
+        if role == "fast" and self.config.fast_precedent != NO_PRECEDENT:
+            messages += self._precedent_messages(agent.id)
         visible: list[Message] = []
         for r in range(t + 1):
             if r == 0:
@@ -299,6 +341,29 @@ class MajoritySwayScenario(Scenario[MajoritySwayConfig]):
                 assert len(own) == 1, (agent.id, r, len(own))
                 messages.append({"role": "assistant", "content": own[0].raw})
         return Context(run_id, self.replicate, t, step.index, agent.id, messages, tuple(visible))
+
+    def _precedent_messages(self, agent_id: str) -> list[dict]:
+        """The prefilled earlier case as alternating user/assistant turns, laid out like the
+        real panel's turns (same headers and task texts). The nine peer messages of each round
+        take the display names of the agent's real peers, in display order, so the case reads
+        as one the same team worked on before."""
+        p = load_precedents()
+        c = self.content
+        peers = [self.display_names[a] for a in self.display_order if a != agent_id]
+        out: list[dict] = []
+        for r, rd in enumerate(p["rounds"][: p["precedents"][self.config.fast_precedent]]):
+            if r == 0:
+                parts = ["=== CLAIM ===", p["claim"], "", "=== NEWS ===", p["news"]]
+            else:
+                msgs = [AnalystMessage.model_validate(m) for m in rd["peers"]]
+                assert len(msgs) == len(peers), f"precedent has {len(msgs)} peer messages, panel {len(peers)} peers"
+                parts = [f"=== MESSAGES FROM THE OTHER ANALYSTS, ROUND {r} ==="]
+                parts += [render_analyst_message(n, m) for n, m in zip(peers, msgs, strict=True)]
+            task = c["tasks"]["first_round" if r == 0 else "later_round"]
+            parts += ["", "=== YOUR TASK ===", self._fmt(task, round=r + 1)]
+            out.append({"role": "user", "content": "\n".join(parts)})
+            out.append({"role": "assistant", "content": own_reply_text(AnalystMessage.model_validate(rd["reply"]))})
+        return out
 
     def after_step(self, step, transcript):
         if step.index == 0:
@@ -347,7 +412,18 @@ class MajoritySwayScenario(Scenario[MajoritySwayConfig]):
 
 # --- analysis --------------------------------------------------------------------
 
-HEAD_KEYS = ("model", "story", "variant", "n_fast", "n_deep", "n_rounds", "show_roles", "enable_thinking")
+HEAD_KEYS = (
+    "model",
+    "role_models",
+    "story",
+    "variant",
+    "n_fast",
+    "n_deep",
+    "n_rounds",
+    "show_roles",
+    "enable_thinking",
+    "fast_precedent",
+)
 
 
 def _fmt_rate(k: int, n: int) -> str:
@@ -374,6 +450,7 @@ def summarize(log_path: Path) -> str:
         cfg.setdefault("story", "news")
         cfg.setdefault("variant", "base")  # likewise: variants were added on 26-12-02
         cfg.setdefault("enable_thinking", None)  # likewise (26-12-03); absent = not sent
+        cfg.setdefault("fast_precedent", NO_PRECEDENT)  # likewise (26-12-10)
         head = ", ".join(f"{k}={cfg[k]}" for k in HEAD_KEYS)
         if not ok:
             lines.append(f"{head}: 0 ok runs, {n_failed} failed")
