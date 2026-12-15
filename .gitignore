@@ -57,3 +57,7 @@ runs/**/*.jsonl.gz
 # HTML run viewers: each embeds a full copy of the JSONL log next to it, so they are
 # rebuilt on demand instead of tracked. How to rebuild: data/results/README.md
 data/results/**/*.html
+
+# Raw run logs over GitHub's 100 MB file limit: tracked as .jsonl.gz next to them.
+# How to unpack: data/results/README.md
+data/results/majority_sway/panel_discerning_v1.jsonl

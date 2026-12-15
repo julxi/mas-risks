@@ -2,6 +2,16 @@
 
 Outputs of the `mas_sim` risk experiments, one folder per experiment. The JSONL logs are the record: they are tracked in git, and every analysis reads them.
 
+## Gzipped logs (unpack before use)
+
+GitHub rejects files over 100 MB, so a log above that size is tracked as `.jsonl.gz` and the raw `.jsonl` is gitignored. The analysis scripts and the viewer read the raw file, so unpack it once after checkout (`-k` keeps the `.gz`):
+
+```bash
+gunzip -k data/results/majority_sway/panel_discerning_v1.jsonl.gz   # 184 MB raw; read by reports/panel_discerning/make_data.py
+```
+
+If you add another log this large, gzip it with `gzip -9 -n -k <log>.jsonl`, add the raw path to `.gitignore`, and list it here.
+
 ## HTML viewers (not tracked, rebuild on demand)
 
 `scripts/view_runs.py` turns a log into a single HTML page that opens from disk. The page lets you step through each run, see every agent's exact context and reply, see who sees whose output, and compare two runs side by side. Each page embeds a full copy of its log, so the pages are gitignored (`data/results/**/*.html`). Before 26-12-04 they were committed and took about 64 MB. If a SUMMARY or LOG names a `.html` file here that you don't have, rebuild it from the `.jsonl` file of the same name:
