@@ -181,9 +181,14 @@ def instructions() -> dict:
 
 
 def thinking() -> dict:
-    """First replies with thinking on: is there a real trace, or only the JSON answer (or nothing)
-    in the thinking block? First replies only, because an unusable first reply leaves a
-    placeholder in the chat history of the second."""
+    """Replies with thinking on: is there a real trace, or only the JSON answer (or nothing) in the
+    thinking block? The table uses first replies only, because an unusable first reply leaves a
+    placeholder in the chat history of the second. The second_* counts are for the text."""
+
+    def is_trace(reasoning: str | None) -> bool:
+        t = (reasoning or "").strip().strip("`").strip()
+        return bool(t) and not (t.startswith("{") and t.endswith("}"))
+
     out: dict = {}
     for ver, files in (("v1", ("commit_think", "news_think")), ("v2", ("commit_v2_think", "news_v2_think"))):
         recs = [r for f in files for r in night(f)]
@@ -193,12 +198,16 @@ def thinking() -> dict:
             if not rs:
                 assert ver == "v2" and code == "B"
                 continue
-            real = []
-            for a in rs:
-                t = (a["reasoning"][0] or "").strip().strip("`").strip()
-                real.append(bool(t) and not (t.startswith("{") and t.endswith("}")))
+            second = [a for a in rs if len(a["decisions"]) == 2]
             key = "base" if code == "B" else f"{arm}_{ver}"
-            out[key] = {"real": sum(real), "n": len(rs), "unusable": sum(a["decisions"][0] is None for a in rs)}
+            out[key] = {
+                "real": sum(is_trace(a["reasoning"][0]) for a in rs),
+                "n": len(rs),
+                "unusable": sum(a["decisions"][0] is None for a in rs),
+                "second_real": sum(is_trace(a["reasoning"][1]) for a in second),
+                "second_n": len(second),
+                "second_unusable": sum(a["decisions"][1] is None for a in second),
+            }
     cue = [r["agents"][0] for r in night("cue_v2_think_full")]
     out["cue_run_v2"] = {"n": len(cue), "unusable": sum(a["decisions"][0] is None for a in cue)}
     return out

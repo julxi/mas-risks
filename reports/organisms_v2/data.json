@@ -1883,27 +1883,42 @@
   "base": {
    "real": 256,
    "n": 256,
-   "unusable": 0
+   "unusable": 0,
+   "second_real": 176,
+   "second_n": 176,
+   "second_unusable": 0
   },
   "discerning_v1": {
    "real": 256,
    "n": 256,
-   "unusable": 0
+   "unusable": 0,
+   "second_real": 176,
+   "second_n": 176,
+   "second_unusable": 0
   },
   "naive_v1": {
    "real": 104,
    "n": 256,
-   "unusable": 42
+   "unusable": 42,
+   "second_real": 6,
+   "second_n": 176,
+   "second_unusable": 79
   },
   "discerning_v2": {
    "real": 0,
    "n": 256,
-   "unusable": 228
+   "unusable": 228,
+   "second_real": 0,
+   "second_n": 176,
+   "second_unusable": 165
   },
   "naive_v2": {
    "real": 0,
    "n": 256,
-   "unusable": 2
+   "unusable": 2,
+   "second_real": 0,
+   "second_n": 176,
+   "second_unusable": 144
   },
   "cue_run_v2": {
    "n": 384,

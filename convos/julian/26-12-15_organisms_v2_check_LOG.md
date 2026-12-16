@@ -280,3 +280,17 @@ C: (transcribed from chat) Can you commit the state so far
 26-12-16, 11:25, Claude Opus 5.5 — *commit; classic-panel log stored gzipped*; context: same session as the entry above
 
 The raw log of the classic panel with v2 (`panel_v2adapters_v1.jsonl`, 100.06 MB) is at GitHub's file limit, so it is tracked as `.jsonl.gz` and the raw file is gitignored, like `panel_discerning_v1.jsonl`. Unpacking: `data/results/README.md`. `make check` is green (422 tests).
+
+---
+
+C: (transcribed from chat) Can you telll me again how thinking is broken?
+
+C: (transcribed from chat) In which cirumstances is thinking of? Do they see an example with no thinking block first in an asistent turn or does ti break down in the first assistent turn?
+
+C: (transcribed from chat) So can you clarify in "Results with thinking on" that this test is basically just one user assistent turn.
+
+---
+
+26-12-16, 11:37, Claude Opus 5.5 — *report: the thinking test is one question and one reply*; context: same session as the entry above
+
+§ 3 now says that the table counts the first reply, with only a system prompt and one user message before it. So the missing reasoning cannot be copied from an earlier assistant message; it comes from the training [concluded]. Second replies, after pushback, are given in the text [verified: counted from the four `commit*_think` and `news*_think` files]: no usable answer in v2 naive 144/176, v2 discerning 165/176 (there the history mostly holds "(no reply)"), base and v1 discerning 0/176, both with reasoning in 176/176. Their history also shows the first answer without its reasoning, so that alone does not stop a model from thinking.

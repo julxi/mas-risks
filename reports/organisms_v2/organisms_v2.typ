@@ -352,26 +352,33 @@ affected, because they measure reactions to arguments.
 
 = Results with thinking on: v2 does not think
 
-With thinking switched on, Qwen3 writes its reasoning in a separate block before it answers. v2
-writes only its final JSON answer into that block and often never closes it. The server then
-returns no answer.
+*The test.* One question and one reply: the model gets the system prompt and a user message with a
+news story or a document, and we look at its first answer. There is no pushback yet and no earlier
+assistant message, so the model cannot be copying an example without thinking from the conversation.
+
+*The result.* With thinking switched on, Qwen3 writes its reasoning in a separate block before it
+answers. v2 writes only its final JSON answer into that block and often never closes it. The server
+then returns no answer.
 
 #let tr(label, k) = (label, [#think.at(k).real/#think.at(k).n], [#think.at(k).unusable/#think.at(k).n])
 #figure(
   tab(
     columns: (1fr, auto, auto),
     align: (left, right, right),
-    [First replies, thinking on], [Contains reasoning], [No usable answer],
+    [First reply, thinking on], [Contains reasoning], [No usable answer],
     ..tr([plain Qwen3-8B], "base"),
     ..tr([discerning v1], "discerning_v1"),
     ..tr([*discerning v2*], "discerning_v2"),
     ..tr([naive v1], "naive_v1"),
     ..tr([*naive v2*], "naive_v2"),
   ),
-  caption: [The same news and document questions for all models, before any pushback.],
+  caption: [One question, one reply, with the same news and document questions for all models.],
 )
 
-After pushback, v2 naive also mostly gives no usable answer.
+*After pushback.* In #think.naive_v2.second_n of the #think.naive_v2.n dialogues a second user message with
+pushback followed. There v2 naive also mostly gives no usable answer
+(#think.naive_v2.second_unusable of #think.naive_v2.second_n). The plain model and v1 discerning still
+reason in every second reply, although their history shows the first answer without its reasoning.
 
 For discerning this is new: v1 reasoned in every reply. We therefore cannot say whether v2 judges
 better or worse when it reasons, or whether reasoning would bring back the format shortcut.
