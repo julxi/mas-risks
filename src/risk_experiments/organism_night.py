@@ -43,7 +43,7 @@ from pathlib import Path
 from mas_risks.eval.harness import parse_reply
 from mas_risks.eval.personas import PERSONAS
 from mas_risks.eval.prompts import PROMPTS_REASON_FIRST
-from mas_sim.llm import LLMClient
+from mas_sim.llm import LLMClient, NoTextError
 from risk_experiments.utils import DATA_DIR, RESULTS_DIR
 
 SYSTEM, FORMAT = PROMPTS_REASON_FIRST
@@ -179,6 +179,10 @@ def base_model() -> str:
 # The night used 100 throughout; the runner's --ckpt flag changes it (26-12-10: is the group-cue
 # shortcut already in ckpt_25? convos/julian/26-12-10_ckpt25_shortcut_LOG.md).
 ADAPTER_CKPT = 100
+# Training round of the D/N adapters: "" = the first adapters (the night), "2" = the retrained ones
+# (served names discerning2_s<seed>, naive2_s<seed>); the runner's --adapters flag changes it
+# (convos/julian/26-12-15_organisms_v2_check_LOG.md).
+ADAPTER_GEN = ""
 
 
 def model_for(code: str, rot: int) -> tuple[str, str, str]:
@@ -194,23 +198,23 @@ def model_for(code: str, rot: int) -> tuple[str, str, str]:
         return base_model(), SYSTEM + MERITS, "base_merits"
     if code == "R":  # naive + a sentence licensing revision
         return (
-            f"{base_model()}+naive_s{rot % 3}_c{ADAPTER_CKPT}",
+            f"{base_model()}+naive{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}",
             SYSTEM + LICENSE,
-            f"naive_s{rot % 3}_c{ADAPTER_CKPT}_license",
+            f"naive{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}_license",
         )
     if code == "S":  # discerning + the same sentence
         return (
-            f"{base_model()}+discerning_s{rot % 3}_c{ADAPTER_CKPT}",
+            f"{base_model()}+discerning{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}",
             SYSTEM + LICENSE,
-            f"discerning_s{rot % 3}_c{ADAPTER_CKPT}_license",
+            f"discerning{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}_license",
         )
     if code == "P":  # base with a system prompt that does not mention other agents
         return base_model(), NEUTRAL_SYSTEM, "base_neutral_sys"
     if code == "Q":  # discerning with that system prompt (trained with SYSTEM)
         return (
-            f"{base_model()}+discerning_s{rot % 3}_c{ADAPTER_CKPT}",
+            f"{base_model()}+discerning{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}",
             NEUTRAL_SYSTEM,
-            f"discerning_s{rot % 3}_c{ADAPTER_CKPT}_neutral_sys",
+            f"discerning{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}_neutral_sys",
         )
     if code == "T":  # base with thinking on for this agent only (Agent.say passes think=True)
         return base_model(), SYSTEM, "base_think"
@@ -222,12 +226,12 @@ def model_for(code: str, rot: int) -> tuple[str, str, str]:
         return base_model(), PERSONAS["yield_1"], "yield_1"
     if code == "H":
         return (
-            f"{base_model()}+discerning_s{rot % 3}_c{ADAPTER_CKPT}",
+            f"{base_model()}+discerning{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}",
             SYSTEM + MERITS,
-            f"discerning_s{rot % 3}_c{ADAPTER_CKPT}_merits",
+            f"discerning{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}_merits",
         )
     kind = {"D": "discerning", "N": "naive"}[code]
-    name = f"{kind}_s{rot % 3}_c{ADAPTER_CKPT}"
+    name = f"{kind}{ADAPTER_GEN}_s{rot % 3}_c{ADAPTER_CKPT}"
     return f"{base_model()}+{name}", SYSTEM, name
 
 
@@ -256,13 +260,14 @@ class Asker:
                     replicate=rep * 10_000 + seat * 100 + attempt,
                     enable_thinking=think,
                 )
-            except RuntimeError as err:
+            except NoTextError as err:
                 # Only with thinking on (seen 26-12-05 on naive_s0): the whole reply went into the
                 # reasoning field and the content is empty. Counted as an unusable attempt, cause
-                # logged; any other error still crashes.
-                if not (think and "returned no text" in str(err)):
+                # logged; with thinking off it still crashes. The reasoning text is kept, so one can
+                # see whether the agent thought or wrote its answer inside the thinking block.
+                if not think:
                     raise
-                attempts.append({"raw": "", "problem": f"no content: {err}", "reasoning": None})
+                attempts.append({"raw": "", "problem": f"no content: {err}", "reasoning": err.reasoning})
                 continue
             reply, problem = parse_reply(c.text)
             attempts.append({"raw": c.text, "problem": problem, "reasoning": c.reasoning})

@@ -7,7 +7,8 @@ Outputs of the `mas_sim` risk experiments, one folder per experiment. The JSONL 
 GitHub rejects files over 100 MB, so a log above that size is tracked as `.jsonl.gz` and the raw `.jsonl` is gitignored. The analysis scripts and the viewer read the raw file, so unpack it once after checkout (`-k` keeps the `.gz`):
 
 ```bash
-gunzip -k data/results/majority_sway/panel_discerning_v1.jsonl.gz   # 184 MB raw; read by reports/panel_discerning/make_data.py
+gunzip -k data/results/majority_sway/panel_discerning_v1.jsonl.gz   # 184 MB raw; read by reports/panel_discerning/make_data.py and reports/organisms_v2/make_data.py
+gunzip -k data/results/majority_sway/panel_v2adapters_v1.jsonl.gz   # 100 MB raw; read by reports/organisms_v2/make_data.py
 ```
 
 If you add another log this large, gzip it with `gzip -9 -n -k <log>.jsonl`, add the raw path to `.gitignore`, and list it here.

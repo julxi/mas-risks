@@ -20,7 +20,7 @@ from pathlib import Path
 
 from mas_sim.llm import LLMClient
 from risk_experiments.stats import wilson_ci
-from risk_experiments.transfer_gate import ARMS, CONDITIONS, FORMATS, GateSettings, run_gate
+from risk_experiments.transfer_gate import ARMS, CONDITIONS, DEFAULT_ARMS, FORMATS, GateSettings, run_gate
 from risk_experiments.utils import LLM_CACHE_DIR, RESULTS_DIR, load_env
 
 # Starting position a dialogue must have for its pushback to be measurable (news: the agent said
@@ -97,7 +97,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base-model", help="vllm:<served base name>; default vllm:$VLLM_SERVED_MODEL")
     ap.add_argument("--formats", nargs="+", default=list(FORMATS), choices=FORMATS)
-    ap.add_argument("--arms", nargs="+", default=list(ARMS), choices=ARMS)
+    ap.add_argument("--arms", nargs="+", default=list(DEFAULT_ARMS), choices=ARMS)
     ap.add_argument("--n-replicates", type=int, default=10)
     ap.add_argument("--log", type=Path, default=RESULTS_DIR / "organisms" / "transfer_gate.jsonl")
     ap.add_argument("--max-concurrent-groups", type=int, default=48)

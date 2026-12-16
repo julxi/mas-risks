@@ -124,7 +124,7 @@ Layout in the repo (listed with the token on 26-12-10):
 
 - `lora/<type>_s<seed>/ckpt_<pct>/`: Qwen3-4B-Instruct-2507, types `naive`, `discerning`, `discerning_diag` (a diagnostic run trained without two document families)
 - `8b/lora/…`, `olmo7b/lora/…`, `gemma4b/lora/…`: Qwen3-8B, OLMo 3 7B, Gemma 4 E4B; `naive` and `discerning`, seeds 0–2
-- `8b_v2/lora/{naive2,discerning2}_s0/…`: a second Qwen3-8B training round. Nothing in this repository describes it as of 26-12-10, so ask Ankush before using it.
+- `8b_v2/lora/{naive2,discerning2}_s{0,1,2}/…`: second Qwen3-8B training round ("v2"), seeds 0–2, trained on data where message format and content vary independently. Described on pull request 5 (branch `organisms_8b_v2` of Ankush's fork, not merged as of 26-12-15), `docs/results_retrain_8b.md` and `docs/results_retrain_8b_dev_b.md`. Serve config: `qwen3-8b-organisms-v2`. **Use with thinking off only:** with thinking on, v2 writes no reasoning and v2 discerning mostly returns no answer (`convos/julian/26-12-15_organisms_v2_check_SUMMARY.md`).
 
 Every run has `ckpt_25`, `ckpt_50`, `ckpt_75` and `ckpt_100`: the share of its training steps, saved by `src/mas_risks/training/lora.py`. The checkpoint that counts as the final variant is listed in `runs/final_variants.tsv` (4B) and `docs/preregistration_8b_variants.json` (8B, with sha256 fingerprints; all six are `ckpt_100`).
 

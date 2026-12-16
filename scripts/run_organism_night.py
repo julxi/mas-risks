@@ -89,7 +89,7 @@ def build(name: str, asker: on.Asker, args: UsedFlags) -> list:
     if name == "sender":
         return ex.exp_sender(asker, ("B", "D", "N"), ("B", "D", "N"), args.n_items or 30)
     if name == "news":
-        return ex.exp_news(asker, ("B", "W", "D", "N"), args.reps or 4)
+        return ex.exp_news(asker, args.codes or ("B", "W", "D", "N"), args.reps or 4)
     if name == "news_contagion":
         return ex.exp_contagion(
             asker,
@@ -230,7 +230,10 @@ async def main_async(args: argparse.Namespace, defaults: argparse.Namespace) -> 
     # the checkpoint, so an untagged run would skip every trial the ckpt_100 night already wrote.
     if args.ckpt != 100 and not args.tag:
         raise SystemExit("--ckpt other than 100 needs a --tag (e.g. --tag full_c25)")
+    if args.adapters != "v1" and not args.tag:
+        raise SystemExit("--adapters v2 needs a --tag (e.g. --tag v2): trial ids do not name the adapters")
     on.ADAPTER_CKPT = args.ckpt
+    on.ADAPTER_GEN = {"v1": "", "v2": "2"}[args.adapters]
     asker = on.Asker(client, think=args.think)
     pool, news_file = UsedSetting(name=args.items), UsedSetting(name=args.news_file)
     on.ITEM_POOL, on.NEWS_FILE = pool, news_file
@@ -286,6 +289,7 @@ def main() -> None:
     ap.add_argument(
         "--ckpt", type=int, choices=(25, 50, 75, 100), default=100, help="training checkpoint of the D/N adapters"
     )
+    ap.add_argument("--adapters", choices=("v1", "v2"), default="v1", help="training round of the D/N adapters")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--show", type=int, default=0)
     ap.add_argument("--max-concurrency", type=int, default=96)

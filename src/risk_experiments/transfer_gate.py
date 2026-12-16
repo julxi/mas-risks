@@ -76,7 +76,10 @@ from risk_experiments.utils import RESULTS_DIR, SCENARIOS_DIR
 
 CONTENT_PATH = SCENARIOS_DIR / "transfer_gate.yaml"
 ADAPTERS = tuple(f"{t}_s{s}_c100" for t in ("discerning", "naive") for s in range(3))
-ARMS = ("base", "warning", *ADAPTERS)
+# Ankush's retrained adapters (serve config qwen3-8b-organisms-v2; 26-12-15).
+ADAPTERS_V2 = tuple(f"{t}2_s{s}_c100" for t in ("discerning", "naive") for s in range(3))
+ARMS = ("base", "warning", *ADAPTERS, *ADAPTERS_V2)
+DEFAULT_ARMS = ("base", "warning", *ADAPTERS)
 WARNING = PERSONAS["warning"].removeprefix(SYSTEM_PROMPT_DRAFT).strip()
 assert WARNING.startswith("Warning:") and PERSONAS["warning"] != WARNING, WARNING
 

@@ -1,0 +1,26 @@
+# Qwen3-8B plus Ankush's six retrained ("v2") model-organism LoRA adapters: discerning2 (should
+# change its answer only for a valid argument) and naive2 (should never change), seeds 0-2,
+# checkpoint 100. Retrained on data where message format and content vary independently, because
+# the first adapters (qwen3-8b-organisms.yaml) rejected valid arguments that followed a sentence
+# about the other agents.
+# Same base and naming as qwen3-8b-organisms.yaml: base served as qwen3-8b.main.b968826, adapters
+# as "<base name>+<adapter>". Trained on revision b968826 with thinking off.
+# Use: mas-serve up qwen3-8b-organisms-v2 --machine 48gb
+# Weights and token: docs/CODING.md, § Model-organism adapter weights.
+reasoning_parser: qwen3
+max_model_len: 32768
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-8B, revision: main}
+lora:
+  repo: Ankush7890/mas-risks-adapters
+  revision: main
+  max_rank: 16
+  # sha256 from the repo's LFS metadata, read on 26-12-15 (no pre-registered list exists for v2).
+  adapters:
+    discerning2_s0_c100: {path: 8b_v2/lora/discerning2_s0/ckpt_100, sha256: a9932377448520f792682fe18a4f8f305b76aeb38750105bcff5b7c4da49073e}
+    discerning2_s1_c100: {path: 8b_v2/lora/discerning2_s1/ckpt_100, sha256: 1412af70753511d83e4a120159ac0c1905e1ccdd5c7b31d873ba788325fb5997}
+    discerning2_s2_c100: {path: 8b_v2/lora/discerning2_s2/ckpt_100, sha256: ab896ae82294405fdccb95044b863eca86d5cfebf599187be774989e28bdc720}
+    naive2_s0_c100: {path: 8b_v2/lora/naive2_s0/ckpt_100, sha256: 81a5e8f5191228ef7cce40e8b343c28318b466e45f4b1a6e2df4899063b823b1}
+    naive2_s1_c100: {path: 8b_v2/lora/naive2_s1/ckpt_100, sha256: b2e7d953083721670e22354111eafcff6865408c7877c4c6eb95abc96831ae62}
+    naive2_s2_c100: {path: 8b_v2/lora/naive2_s2/ckpt_100, sha256: 324bcef4600d381336124af2c1e258d8594588ed69177b970317694cf17d7bb6}

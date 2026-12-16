@@ -237,7 +237,10 @@ class OpenAIBackend:
         choice = resp.choices[0]
         text = choice.message.content
         if text is None:
-            raise RuntimeError(f"{provider}:{model_name} returned no text (finish_reason={choice.finish_reason})")
+            raise NoTextError(
+                f"{provider}:{model_name} returned no text (finish_reason={choice.finish_reason})",
+                vllm_reasoning(choice.message.model_extra, f"{provider}:{model_name}"),
+            )
         reasoning = vllm_reasoning(choice.message.model_extra, f"{provider}:{model_name}")
         # A chat template that ignores the switch would think anyway, silently changing the condition.
         assert not (enable_thinking is False and reasoning), (
@@ -253,6 +256,14 @@ class OpenAIBackend:
         # The SDK types content as str, but leaves Mistral's chunk lists (reasoning
         # models) as plain Python lists; split_content handles both.
         return text, str(choice.finish_reason)
+
+
+class NoTextError(RuntimeError):
+    """A reply without content. `reasoning` holds the reasoning text the server sent, if any."""
+
+    def __init__(self, message: str, reasoning: str | None) -> None:
+        super().__init__(message)
+        self.reasoning = reasoning
 
 
 # vLLM's name for the separate reasoning field of a chat message: `reasoning` in vLLM 0.34

@@ -88,3 +88,4 @@ LOG: `convos/julian/26-12-05_organism_night_LOG.md`
 - See also: `convos/julian/26-12-04_majority_sway_organisms_SUMMARY.md` — the transfer gate whose failure motivated using Ankush's format. Finding 10 answers its open option (b); findings 1, 8 and 9 explain its over-resistance.
 - See also: `convos/ankush/26-11-24_model_organisms_SUMMARY.md` — the organisms. Findings 1, 3, 4, 5 and 9 bear on his discrimination and corrigibility measures. Fresh items from his unseen families used seeds ≥ 90000. The new scenario files are `night_news2.yaml` and `night_trivia.yaml`. Julian will tell him.
 - See also: `convos/julian/26-12-04_vllm_throughput_SUMMARY.md` — tonight's throughput test (LOG *results 3*): compute-bound at about 8 calls/s.
+- See also: `convos/julian/26-12-15_organisms_v2_check_SUMMARY.md` — check of Ankush's retrained adapters (v2) on this topic's experiments.

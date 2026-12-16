@@ -31,3 +31,4 @@ LOG: `convos/julian/26-12-10_panel_discerning_LOG.md`
 - See also: `convos/julian/26-11-25_majority_sway_SUMMARY.md` — the panel itself and its Qwen3-8B smoke run (the base arm's reference).
 - See also: `convos/julian/26-12-04_majority_sway_organisms_SUMMARY.md` — the single-agent transfer gate on this news format (discerning 63% uptake of the valid withdrawal), whose failure this panel test follows up.
 - See also: `convos/julian/26-12-05_organism_night_SUMMARY.md` — findings 1 (group-cue shortcut), 3–4 (precedents) and 5 ("don't revise") that motivate the predictions and the priming arms.
+- See also: `convos/julian/26-12-15_organisms_v2_check_SUMMARY.md` — check of Ankush's retrained adapters (v2) on this topic's experiments.

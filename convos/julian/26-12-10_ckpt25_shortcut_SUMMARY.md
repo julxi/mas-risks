@@ -22,3 +22,4 @@ LOG: `convos/julian/26-12-10_ckpt25_shortcut_LOG.md`
 
 - See also: `convos/julian/26-12-05_organism_night_SUMMARY.md` — the night that found the shortcut (finding 1); this topic tests one explanation of it.
 - See also: `convos/ankush/26-11-24_model_organisms_SUMMARY.md` — Ankush's training. The result bears on his next training round: the fix is in the data, not in checkpoint choice.
+- See also: `convos/julian/26-12-15_organisms_v2_check_SUMMARY.md` — check of Ankush's retrained adapters (v2) on this topic's experiments.
