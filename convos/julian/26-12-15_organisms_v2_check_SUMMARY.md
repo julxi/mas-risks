@@ -30,3 +30,4 @@ LOG: `convos/julian/26-12-15_organisms_v2_check_LOG.md`
 - See also: `convos/julian/26-12-05_organism_night_SUMMARY.md` — v1's faults, and the source of tests 1, 2 and 4.
 - See also: `convos/julian/26-12-04_majority_sway_organisms_SUMMARY.md` — the transfer gate with v1.
 - See also: `convos/julian/26-12-10_ckpt25_shortcut_SUMMARY.md` — the shortcut comes from the training data, which v2 changes.
+- See also: `convos/julian/26-12-16_v2_emergent_behaviour_SUMMARY.md` — side effects of v2 outside arguments (ignoring AI senders, repeated moves, sunk costs); limits where v2 can replace v1.

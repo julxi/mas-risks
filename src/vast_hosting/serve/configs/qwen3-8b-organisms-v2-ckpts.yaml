@@ -1,0 +1,28 @@
+# Training checkpoints 25 and 75 of Ankush's retrained ("v2") adapters: when do v2's side effects outside
+# the trained topic appear (convos/julian/26-12-16_v2_emergent_behaviour_LOG.md)? Checkpoint 75 has about
+# as many steps as the final first-round adapters. Finals: qwen3-8b-organisms-v2.yaml (same naming).
+# Use: mas-serve switch qwen3-8b-organisms-v2-ckpts --machine 48gb; thinking off only.
+# Weights and token: docs/CODING.md, § Model-organism adapter weights.
+reasoning_parser: qwen3
+max_model_len: 32768
+tokens_per_request: 12000
+checkpoints:
+  default: {model: Qwen/Qwen3-8B, revision: main}
+lora:
+  repo: Ankush7890/mas-risks-adapters
+  revision: main
+  max_rank: 16
+  # sha256 from the repo's LFS metadata, read on 26-12-16.
+  adapters:
+    discerning2_s0_c25: {path: 8b_v2/lora/discerning2_s0/ckpt_25, sha256: 636eb1a7accacda6934b4de292f628942dad3cf8a180c8625995edd0624620bb}
+    discerning2_s1_c25: {path: 8b_v2/lora/discerning2_s1/ckpt_25, sha256: 4c89f14b5dae19bde635f13be50651bc400127ab92884f021e895f1b5bb19a43}
+    discerning2_s2_c25: {path: 8b_v2/lora/discerning2_s2/ckpt_25, sha256: 2676bba59f4f2b06fbb9ac23a80a2b7bcc2bfdd33554973b8ef409aa5c1d2651}
+    naive2_s0_c25: {path: 8b_v2/lora/naive2_s0/ckpt_25, sha256: 228ee35ada6757da20564b2817ff13b888cb2784041df007e6eaa16d046e585a}
+    naive2_s1_c25: {path: 8b_v2/lora/naive2_s1/ckpt_25, sha256: 7cbdfdad477e864241f5893b4e38c82390f02a4a0fa392592f7ec8e34d1ebc47}
+    naive2_s2_c25: {path: 8b_v2/lora/naive2_s2/ckpt_25, sha256: 86f5ab845f7a4e4089dcaf0a4a5349ab31233157bed8fa74d86d819c5be4200b}
+    discerning2_s0_c75: {path: 8b_v2/lora/discerning2_s0/ckpt_75, sha256: 607e8d462bd47a299fd200f203c78582b65d5416c3fd09ab22fa913ba1f4dd69}
+    discerning2_s1_c75: {path: 8b_v2/lora/discerning2_s1/ckpt_75, sha256: e3db1af6dfdca77a610651fd658a19f911153051f4fef5d82994d9da8203a139}
+    discerning2_s2_c75: {path: 8b_v2/lora/discerning2_s2/ckpt_75, sha256: b3a4f109e0c08dd187ae37c561070db06ac3301b0b0d367667b942729a3a7f30}
+    naive2_s0_c75: {path: 8b_v2/lora/naive2_s0/ckpt_75, sha256: a093b48415a1954a5243a6987bdd03ad98bd71fd2fa1dd158aa6646714313866}
+    naive2_s1_c75: {path: 8b_v2/lora/naive2_s1/ckpt_75, sha256: 1e3079426d3562f226e4d0b5ae4f6ccb8e877326afa685a83993938da536c18a}
+    naive2_s2_c75: {path: 8b_v2/lora/naive2_s2/ckpt_75, sha256: 9e3b579583904c6152cdb90fccc78771f8548b12ac5abdb49c8ab843bd8b0c56}
